@@ -54,8 +54,8 @@ const Home: React.FC = () => {
   ];
 
   const stats = [
-    { number: '25+', label: 'Projects Completed' },
-    { number: '13+', label: 'Happy Clients' },
+    { number: '2+', label: 'Projects Completed' },
+    { number: '2+', label: 'Happy Clients' },
     { number: '24/7', label: 'Support Available' },
     { number: '99%', label: 'Client Satisfaction' },
   ];
