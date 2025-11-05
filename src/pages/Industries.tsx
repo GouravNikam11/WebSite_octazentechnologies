@@ -31,7 +31,7 @@ const Industries: React.FC = () => {
         'Operational Dashboards & Analytics'
       ],
       color: 'bg-rose-500',
-      image: '/healthcare.webp'
+      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop'
     },
     {
       icon: Building2,
@@ -55,7 +55,7 @@ const Industries: React.FC = () => {
       description: 'Technology solutions for automotive dealerships, fleet management, and vehicle services.',
       solutions: ['Dealership Management', 'Fleet Tracking Systems', 'Service Scheduling', 'Customer Portals'],
       color: 'bg-red-500',
-      image: '/automotive.webp',
+      image: 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop',
     },
     
     {
@@ -178,11 +178,16 @@ const Industries: React.FC = () => {
                 whileHover={{ y: -10 }}
                 className="bg-white rounded-xl shadow-lg card-hover overflow-hidden"
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-48 overflow-hidden bg-gray-300">
                   <img
                     src={industry.image}
                     alt={industry.title}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.style.display = 'none';
+                    }}
+                    loading="lazy"
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-40"></div>
                   <div className="absolute top-4 left-4">
