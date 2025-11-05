@@ -42,51 +42,68 @@ const Careers: React.FC = () => {
 
   const openPositions = [
     {
-      title: 'Senior Full-Stack Developer',
+      title: 'Mobile App Developer',
       type: 'Full-time',
-      location: 'Remote / San Francisco',
+      location: 'Hybrid · Pune / Kolhapur',
       department: 'Engineering',
-      description: 'We are looking for an experienced full-stack developer to join our team and help build innovative solutions for our clients.',
+      description:
+        'Build high‑quality Android/iOS apps using React Native or Flutter. Collaborate with designers and backend engineers to deliver performant, pixel‑perfect, and user‑centric mobile experiences. Bonus: Experience with CI/CD, Play Store/App Store releases, and REST/GraphQL.',
+      responsibilities: [
+        'Develop new features and optimize existing mobile apps',
+        'Integrate APIs, analytics, and push notifications',
+        'Write clean, testable code and participate in code reviews',
+      ],
+      requirements: [
+        '1–3 years experience with React Native or Flutter',
+        'Strong JavaScript/TypeScript or Dart fundamentals',
+        'Knowledge of native build tools (Xcode/Android Studio)'
+      ],
     },
     {
-      title: 'UI/UX Designer',
+      title: 'Software Support',
       type: 'Full-time',
-      location: 'Remote / New York',
-      department: 'Design',
-      description: 'Join our design team to create beautiful and intuitive user experiences for web and mobile applications.',
-    },
-    {
-      title: 'DevOps Engineer',
-      type: 'Full-time',
-      location: 'Remote / Austin',
-      department: 'Engineering',
-      description: 'Help us build and maintain scalable infrastructure and deployment pipelines for our applications.',
-    },
-    {
-      title: 'Product Manager',
-      type: 'Full-time',
-      location: 'Remote / Seattle',
-      department: 'Product',
-      description: 'Lead product strategy and development for our client projects and internal products.',
+      location: 'On‑site/Remote · India',
+      department: 'Customer Success',
+      description:
+        'Provide first‑line support for web and mobile products. Troubleshoot user issues, document bugs, and coordinate with engineering for timely resolutions. Ensure excellent client communication and satisfaction.',
+      responsibilities: [
+        'Handle tickets, triage issues, and maintain knowledge base',
+        'Perform basic configuration, testing, and data checks',
+        'Collaborate with engineers to escalate technical problems'
+      ],
+      requirements: [
+        '0–2 years in software/application support or QA',
+        'Clear written and verbal communication',
+        'Familiarity with logs, APIs, and ticketing tools (Jira/Zendesk)'
+      ],
     },
   ];
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg">
-        <div className="container-custom">
+      {/* Hero Section with background video */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          src="/careers.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Join Our <span className="text-octazen-800">Team</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Join Our <span className="text-[#76d3ff]">Team</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Be part of a team that's passionate about technology and committed to 
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              Be part of a team that's passionate about technology and committed to
               delivering exceptional solutions for our clients.
             </p>
           </motion.div>
@@ -96,6 +113,69 @@ const Careers: React.FC = () => {
       {/* Why Work With Us */}
       <section className="section-padding bg-white">
         <div className="container-custom">
+          {/* Current Openings */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Current Openings</h2>
+            <p className="text-gray-600 max-w-3xl mx-auto">
+              We’re hiring passionate people who love building great products and supporting customers.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            {openPositions.map((role, idx) => (
+              <motion.div
+                key={role.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow"
+              >
+                <div className="flex items-start justify-between">
+                  <div>
+                    <h3 className="text-xl font-semibold text-[#246a9b]">{role.title}</h3>
+                    <div className="mt-1 text-sm text-gray-500">{role.type} · {role.location} · {role.department}</div>
+                  </div>
+                </div>
+                <p className="text-gray-700 mt-4">{role.description}</p>
+                {role.responsibilities && (
+                  <div className="mt-4">
+                    <h4 className="font-medium text-gray-900">Responsibilities</h4>
+                    <ul className="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                      {role.responsibilities.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {role.requirements && (
+                  <div className="mt-4">
+                    <h4 className="font-medium text-gray-900">Requirements</h4>
+                    <ul className="list-disc list-inside text-gray-700 mt-1 space-y-1">
+                      {role.requirements.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <motion.a
+                  href={`mailto:careers@octazentechnologies.com?subject=Application%20-%20${encodeURIComponent(role.title)}`}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center space-x-2 mt-6 bg-octazen-800 text-white py-2.5 px-5 rounded-lg hover:bg-octazen-900 transition-colors"
+                >
+                  <ArrowRight size={18} />
+                  <span>Apply Now</span>
+                </motion.a>
+              </motion.div>
+            ))}
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -123,8 +203,8 @@ const Careers: React.FC = () => {
                 whileHover={{ y: -10 }}
                 className="bg-white rounded-xl p-8 shadow-lg card-hover text-center"
               >
-                <div className={`w-16 h-16 ${benefit.color} rounded-lg flex items-center justify-center mx-auto mb-6`}>
-                  <benefit.icon size={32} className="text-white" />
+                <div className="w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center mx-auto mb-6">
+                  <benefit.icon size={36} className="text-[#246a9b]" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-4">
                   {benefit.title}
@@ -141,7 +221,7 @@ const Careers: React.FC = () => {
 
 
       {/* Contact Section */}
-      <section className="section-padding bg-white">
+      <section className="pt-0 pb-16 bg-white">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
@@ -239,7 +319,12 @@ const Careers: React.FC = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-octazen-600 to-octazen-800 rounded-2xl p-8 text-white">
+              <div
+                className="rounded-2xl p-8 text-white"
+                style={{
+                  background: 'linear-gradient(135deg, #246a9b 0%, #1f4e79 100%)'
+                }}
+              >
                 <h3 className="text-2xl font-bold mb-6">
                   What We Offer
                 </h3>

@@ -140,20 +140,29 @@ const Services: React.FC = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg">
-        <div className="container-custom">
+      {/* Hero Section with background video */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          src="/services.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Our <span className="text-octazen-800">Services</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Our <span className="text-[#76d3ff]">Services</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We offer comprehensive technology solutions to help your business grow, 
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              We offer comprehensive technology solutions to help your business grow,
               innovate, and succeed in the digital age.
             </p>
           </motion.div>
@@ -175,8 +184,8 @@ const Services: React.FC = () => {
                 className="bg-white rounded-xl p-8 shadow-lg card-hover border border-gray-100"
               >
                 <div className="flex items-start space-x-4 mb-6">
-                  <div className={`w-16 h-16 ${service.color} rounded-lg flex items-center justify-center flex-shrink-0`}>
-                    <service.icon size={32} className="text-white" />
+                  <div className="w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center flex-shrink-0">
+                    <service.icon size={40} className="text-[#246a9b]" />
                   </div>
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">
@@ -192,7 +201,7 @@ const Services: React.FC = () => {
                   <h4 className="font-semibold text-gray-900 mb-4">What we offer:</h4>
                   {service.features.map((feature, featureIndex) => (
                     <div key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle size={20} className="text-green-500 flex-shrink-0" />
+                      <CheckCircle size={20} className="flex-shrink-0 text-[#246a9b]" />
                       <span className="text-gray-600">{feature}</span>
                     </div>
                   ))}
@@ -255,16 +264,26 @@ const Services: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-octazen-800">
-        <div className="container-custom">
+      {/* CTA Section with background image */}
+      <section
+        className="py-16 relative"
+        style={{
+          backgroundImage: "url('/c2a.webp')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="container-custom relative">
           <div className="text-center">
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-white mb-6"
+              className="text-3xl md:text-4xl font-bold mb-6"
+              style={{ color: '#76d3ff' }}
             >
               Ready to Get Started?
             </motion.h2>
@@ -273,7 +292,7 @@ const Services: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-xl text-octazen-100 mb-8 max-w-2xl mx-auto"
+              className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
             >
               Let's discuss your project requirements and how we can help bring your vision to life.
             </motion.p>

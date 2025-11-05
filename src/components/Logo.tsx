@@ -34,10 +34,10 @@ const Logo: React.FC<LogoProps> = ({ size = 'md', showText = true, className = '
         className={` relative`}
       >
         <img
-          src="/ot1.png"
+          src="/octazen.png"
           width={"200px"}
           alt="Octazen Logo"
-          className="w-fulls h-full object-contain"
+          className="w-fulls h-full object-contain drop-shadow-[0_3px_10px_rgba(0,0,0,0.5)]"
         />
       </motion.div>
 

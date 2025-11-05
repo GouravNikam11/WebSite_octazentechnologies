@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Code, Database, Cloud, Smartphone, Shield,
@@ -126,20 +127,29 @@ const Technologies: React.FC = () => {
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg">
-        <div className="container-custom">
+      {/* Hero Section with background video */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          src="/technology.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Our <span className="text-octazen-800">Technology Stack</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Our <span className="text-[#76d3ff]">Technology Stack</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We leverage cutting-edge technologies and frameworks to build robust, 
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              We leverage cutting-edge technologies and frameworks to build robust,
               scalable, and innovative solutions for our clients.
             </p>
           </motion.div>
@@ -160,8 +170,8 @@ const Technologies: React.FC = () => {
                 className="bg-white rounded-xl p-8 shadow-lg card-hover border border-gray-100"
               >
                 <div className="flex items-center mb-8">
-                  <div className={`w-16 h-16 ${category.color} rounded-lg flex items-center justify-center mr-4`}>
-                    <category.icon size={32} className="text-white" />
+                  <div className="w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center mr-4">
+                  <category.icon size={40} className="text-[#246a9b]" />
                   </div>
                   <h2 className="text-2xl font-bold text-gray-900">
                     {category.category}
@@ -231,8 +241,8 @@ const Technologies: React.FC = () => {
                 whileHover={{ y: -10 }}
                 className="bg-white rounded-xl p-8 shadow-lg card-hover text-center"
               >
-                <div className={`w-16 h-16 ${item.color} rounded-lg flex items-center justify-center mx-auto mb-6`}>
-                  <item.icon size={32} className="text-white" />
+                <div className="w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center mx-auto mb-6">
+                  <item.icon size={36} className="text-[#246a9b]" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-4">
                   {item.title}
@@ -312,7 +322,12 @@ const Technologies: React.FC = () => {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-8 text-white">
+              <div
+                className="rounded-2xl p-8 text-white"
+                style={{
+                  background: 'linear-gradient(135deg, #246a9b 0%, #1f4e79 100%)'
+                }}
+              >
                 <h3 className="text-2xl font-bold mb-6">
                   Technology Highlights
                 </h3>
@@ -348,16 +363,26 @@ const Technologies: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-octazen-800">
-        <div className="container-custom">
+      {/* CTA Section with background image */}
+      <section
+        className="py-16 relative"
+        style={{
+          backgroundImage: "url('/c2a.webp')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="container-custom relative">
           <div className="text-center">
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-white mb-6"
+              className="text-3xl md:text-4xl font-bold mb-6"
+              style={{ color: '#76d3ff' }}
             >
               Ready to Build with Modern Technology?
             </motion.h2>
@@ -366,7 +391,7 @@ const Technologies: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-xl text-octazen-100 mb-8 max-w-2xl mx-auto"
+              className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
             >
               Let's discuss how our technology expertise can help bring your vision to life 
               with cutting-edge solutions.
@@ -377,14 +402,16 @@ const Technologies: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               viewport={{ once: true }}
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-white text-octazen-800 font-medium py-3 px-8 rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center space-x-2 mx-auto"
-              >
-                <span>Start Your Project</span>
-                <ArrowRight size={20} />
-              </motion.button>
+              <Link to="/contact">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="bg-white text-octazen-800 font-medium py-3 px-8 rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center space-x-2 mx-auto"
+                >
+                  <span>Start Your Project</span>
+                  <ArrowRight size={20} />
+                </motion.button>
+              </Link>
             </motion.div>
           </div>
         </div>

@@ -6,6 +6,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['Poppins', 'sans-serif'],
         barlow: ['Barlow', 'sans-serif'],
         ysabeau: ['Ysabeau Infant', 'sans-serif'],
       },

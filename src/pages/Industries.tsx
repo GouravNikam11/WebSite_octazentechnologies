@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { 
   Building2, ShoppingCart, Car, GraduationCap, Heart, 
   DollarSign, Plane, Factory, Leaf, Shield, 
-  ArrowRight, Users, TrendingUp 
+  ArrowRight, Users, TrendingUp, Trophy, Handshake, Headset, Star
 } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -19,6 +19,20 @@ const Industries: React.FC = () => {
   }, []);
 
   const industries = [
+    {
+      icon: Heart,
+      title: 'Healthcare',
+      description:
+        'Solutions for clinics & hospitals including telemedicine, patient portals, EMR, and operational analytics.',
+      solutions: [
+        'Telemedicine & Appointment Systems',
+        'Patient Portals & EMR/EHR Integrations',
+        'e‑Prescription & Billing',
+        'Operational Dashboards & Analytics'
+      ],
+      color: 'bg-rose-500',
+      image: '/healthcare.webp'
+    },
     {
       icon: Building2,
       title: 'Real Estate',
@@ -41,7 +55,7 @@ const Industries: React.FC = () => {
       description: 'Technology solutions for automotive dealerships, fleet management, and vehicle services.',
       solutions: ['Dealership Management', 'Fleet Tracking Systems', 'Service Scheduling', 'Customer Portals'],
       color: 'bg-red-500',
-      image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&h=400&fit=crop',
+      image: '/automotive.webp',
     },
     
     {
@@ -55,7 +69,7 @@ const Industries: React.FC = () => {
     {
       icon: Plane,
       title: 'Travel & Hospitality',
-      description: 'Technology solutions for hotels, travel agencies, and hospitality management.',
+      description: 'Technology based best solutions for hotels, travel agencies, and hospitality management.',
       solutions: ['Hotel Management Systems', 'Booking Platforms', 'Guest Services', 'Travel Analytics'],
       color: 'bg-indigo-500',
       image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop',
@@ -74,7 +88,7 @@ const Industries: React.FC = () => {
       description: 'Smart farming solutions, crop management, and agricultural technology platforms.',
       solutions: ['Crop Management Systems', 'IoT Sensors', 'Weather Monitoring', 'Precision Agriculture'],
       color: 'bg-emerald-500',
-      image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&h=400&fit=crop',
+      image: '/agreeculture.jpg',
     },
     {
       icon: Shield,
@@ -87,36 +101,45 @@ const Industries: React.FC = () => {
   ];
 
   const stats = [
-    { number: '5+', label: 'Industries Served' },
-    { number: '25+', label: 'Projects Delivered' },
-    { number: '95%', label: 'Client Satisfaction' },
-    { number: '24/7', label: 'Support Available' },
+    { number: '5+', label: 'Industries Served', icon: Trophy },
+    { number: '25+', label: 'Projects Delivered', icon: Handshake },
+    { number: '95%', label: 'Client Satisfaction', icon: Star },
+    { number: '24/7', label: 'Support Available', icon: Headset },
   ];
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg">
-        <div className="container-custom">
+      {/* Hero Section with background video */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          src="/industry.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Industries We <span className="text-octazen-800">Serve</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Industries We <span className="text-[#76d3ff]">Serve</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We have extensive experience across diverse industries, delivering tailored 
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              We have extensive experience across diverse industries, delivering tailored
               technology solutions that drive growth and innovation.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
+      {/* Stats Section - styled like Home */}
+      <section className="pt-10 md:pt-12 pb-0 bg-white">
         <div className="container-custom">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -126,12 +149,15 @@ const Industries: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="text-center"
+                className="group text-center rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[#f4f8fb] hover:shadow-md"
               >
-                <div className="text-3xl md:text-4xl font-bold text-octazen-800 mb-2">
+                <div className="mx-auto mb-4 w-20 h-20 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                  <stat.icon size={44} className="text-[#1f4e79] transition-colors duration-300 group-hover:text-[#246a9b]" />
+                </div>
+                <div className="text-3xl md:text-4xl font-bold text-octazen-800 mb-2 transition-colors duration-300 group-hover:text-[#246a9b]">
                   {stat.number}
                 </div>
-                <div className="text-gray-600">{stat.label}</div>
+                <div className="text-gray-600 transition-colors duration-300 group-hover:text-gray-800">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -160,7 +186,7 @@ const Industries: React.FC = () => {
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-40"></div>
                   <div className="absolute top-4 left-4">
-                    <div className={`w-12 h-12 ${industry.color} rounded-lg flex items-center justify-center`}>
+                  <div className={`w-12 h-12 bg-octazen-800 rounded-lg flex items-center justify-center`}>
                       <industry.icon size={24} className="text-white" />
                     </div>
                   </div>
@@ -186,16 +212,7 @@ const Industries: React.FC = () => {
                     </ul>
                   </div>
                   
-                  <Link to="/contact">
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="w-full bg-octazen-800 text-white py-2 px-4 rounded-lg hover:bg-octazen-900 transition-colors duration-300 flex items-center justify-center space-x-2"
-                    >
-                      <span>Learn More</span>
-                      <ArrowRight size={16} />
-                    </motion.button>
-                  </Link>
+                  {/* Button removed as requested */}
                 </div>
               </motion.div>
             ))}
@@ -283,16 +300,26 @@ const Industries: React.FC = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-octazen-800">
-        <div className="container-custom">
+      {/* CTA Section with background image */}
+      <section
+        className="py-16 relative"
+        style={{
+          backgroundImage: "url('/c2a.webp')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="container-custom relative">
           <div className="text-center">
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-white mb-6"
+              className="text-3xl md:text-4xl font-bold mb-6"
+              style={{ color: '#76d3ff' }}
             >
               Ready to Transform Your Industry?
             </motion.h2>
@@ -301,7 +328,7 @@ const Industries: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-xl text-octazen-100 mb-8 max-w-2xl mx-auto"
+              className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
             >
               Let's discuss how our industry-specific solutions can help your business 
               achieve its digital transformation goals.

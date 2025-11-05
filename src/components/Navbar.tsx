@@ -15,7 +15,7 @@ const Navbar: React.FC = () => {
     { name: 'Services', path: '/services' },
     { name: 'Industries', path: '/industries' },
     { name: 'Technologies', path: '/technologies' },
-    // { name: 'Careers', path: '/careers' },
+    { name: 'Careers', path: '/careers' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-md shadow-lg'
-          : 'bg-transparent'
+          : 'bg-white/95 backdrop-blur-md'
       }`}
     >
       <div className="container-custom">
@@ -50,15 +50,15 @@ const Navbar: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6 md:space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`relative font-medium transition-colors duration-200 ${
+                className={`relative font-medium transition-colors duration-200 px-1 md:px-2 ${
                   location.pathname === item.path
-                    ? 'text-octazen-800'
-                    : 'text-gray-700 hover:text-octazen-800'
+                    ? 'text-octazen-800 font-extrabold'
+                    : 'text-gray-800 hover:text-octazen-800'
                 }`}
               >
                 {item.name}
@@ -100,9 +100,9 @@ const Navbar: React.FC = () => {
                   >
                     <Link
                       to={item.path}
-                      className={`block px-4 py-2 rounded-lg transition-colors ${
+                      className={`block px-3 py-2 rounded-lg transition-colors ${
                         location.pathname === item.path
-                          ? 'bg-octazen-50 text-octazen-800'
+                          ? 'bg-octazen-50 text-octazen-800 font-extrabold'
                           : 'text-gray-700 hover:bg-gray-50'
                       }`}
                     >

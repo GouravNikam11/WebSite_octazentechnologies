@@ -56,34 +56,42 @@ const Contact: React.FC = () => {
     {
       icon: Phone,
       title: 'Phone',
-      value: '+91 989 098 3532', 
-      link: 'tel:+919890983532', 
+      value: '+91 808 732 5950', 
+      link: 'tel:+918087325950', 
     },
     {
       icon: MapPin,
       title: 'Address',
-      value: 'Kolhapur, MH',
+      value: 'Pune & Kolhapur, Maharashtra, India',
       link: '#',
     },
   ];
 
   return (
     <div className="min-h-screen pt-20">
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg">
-        <div className="container-custom">
+      {/* Hero Section with background video */}
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          src="/contact.mp4"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Get in <span className="text-octazen-800">Touch</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              Get in <span className="text-[#76d3ff]">Touch</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Ready to start your project? Have questions about our services? 
-              We'd love to hear from you. Let's discuss how we can help.
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
+              Ready to start your project? Have questions about our services? We'd love to hear from you.
             </p>
           </motion.div>
         </div>
