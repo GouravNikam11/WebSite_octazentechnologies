@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import emailjs from 'emailjs-com';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -45,27 +46,22 @@ const Contact: React.FC = () => {
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    // Simulate form submission
     try {
-      const response = await fetch('https://api.octazentechnologies.com/api/contact/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+      await emailjs.send(
+        'service_6e24h35',
+        'template_oil1iw9',
+        {
           name: formData.name,
           email: formData.email,
           message: formData.message,
-        }),
-      });
+        },
+        'CSS_iEa3ES4Dcc7IE'
+      );
 
-      if (response.ok) {
-        setSubmitStatus('success');
-        setFormData({ name: '', email: '', message: '' });
-      } else {
-        throw new Error('Form submission failed');
-      }
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', message: '' });
     } catch (error) {
+      console.error('EmailJS send failed:', error);
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
