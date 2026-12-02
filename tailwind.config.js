@@ -6,9 +6,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'],
-        barlow: ['Barlow', 'sans-serif'],
-        ysabeau: ['Ysabeau Infant', 'sans-serif'],
+        sans: ['Calibri', 'Segoe UI', 'Candara', 'Arial', 'sans-serif'],
+        barlow: ['Calibri', 'Segoe UI', 'Candara', 'Arial', 'sans-serif'],
+        ysabeau: ['Calibri', 'Segoe UI', 'Candara', 'Arial', 'sans-serif'],
       },
       colors: {
         octazen: {

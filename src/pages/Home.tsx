@@ -1,35 +1,38 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code, Smartphone, Database, Cloud, Shield, Zap, Trophy, Handshake, Headset, Star } from 'lucide-react';
+import {
+  ArrowRight, Code, Cloud, Shield,
+  Trophy, Handshake, Headset, Star, Search, Lightbulb, Rocket,
+  TrendingUp, Heart, Building2, ShoppingCart, Car, GraduationCap,
+  Factory, Leaf, Brain, Layers, Server, Target, Briefcase, Megaphone
+} from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import Tagline from '../components/Tagline';
+import CaseStudiesSection from '../components/CaseStudiesSection';
+import CtaBand from '../components/CtaBand';
+import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 
 const Home: React.FC = () => {
-  // Rotating typewriter for subheading paragraph
   const subMessages = useMemo(() => [
-    'We are a leading technology company specializing in custom software development, mobile applications & IT solutions.',
-    'From concept to deployment, we deliver secure, scalable, and high‑performance products tailored to your business.'
+    'We specialize in AI & ML solutions, SaaS, software development, lead generation, business consultancy, and digital marketing.',
+    'From strategy to delivery, we build scalable products and growth systems tailored to your business.'
   ], []);
   const [subIdx, setSubIdx] = useState(0);
   const [typedSubText, setTypedSubText] = useState('');
   const [subDeleting, setSubDeleting] = useState(false);
 
   useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
+    AOS.init({ duration: 900, once: true, offset: 80 });
   }, []);
 
   useEffect(() => {
     const current = subMessages[subIdx];
-    const typingDelay = subDeleting ? 18 : 24; // faster on delete
+    const typingDelay = subDeleting ? 18 : 24;
     const variance = Math.random() * 30;
     const holdAtFull = 1200;
     const holdAtEmpty = 400;
-
     let timer: number | undefined;
 
     if (!subDeleting && typedSubText.length < current.length) {
@@ -54,43 +57,42 @@ const Home: React.FC = () => {
     };
   }, [typedSubText, subDeleting, subIdx, subMessages]);
 
-
   const services = [
     {
-      icon: Code,
-      title: 'Custom Development',
-      description: 'Tailored software solutions built to meet your specific business needs.',
-      color: 'bg-blue-500',
-    },
-    {
-      icon: Smartphone,
-      title: 'Mobile Apps',
-      description: 'Native and cross-platform mobile applications for iOS and Android.',
-      color: 'bg-green-500',
-    },
-    {
-      icon: Database,
-      title: 'Data Solutions',
-      description: 'Database design, optimization, and data analytics services.',
-      color: 'bg-purple-500',
+      icon: Brain,
+      title: 'AI & ML Solutions',
+      description: 'Intelligent automation, predictive insights, and AI-powered product features that create real business impact.',
+      link: '/services',
     },
     {
       icon: Cloud,
-      title: 'Cloud Services',
-      description: 'Cloud infrastructure, migration, and managed services.',
-      color: 'bg-orange-500',
+      title: 'SaaS',
+      description: 'Scalable SaaS platforms for web and mobile, designed for multi-user growth, subscriptions, and reliable cloud delivery.',
+      link: '/services',
     },
     {
-      icon: Shield,
-      title: 'Cyber Security',
-      description: 'Comprehensive security solutions to protect your digital assets.',
-      color: 'bg-red-500',
+      icon: Code,
+      title: 'Software Development',
+      description: 'Custom web and mobile software engineered around your workflows, from MVP to production-ready systems.',
+      link: '/services',
     },
     {
-      icon: Zap,
-      title: 'AI & ML',
-      description: 'Artificial intelligence and machine learning solutions.',
-      color: 'bg-octazen-600',
+      icon: Target,
+      title: 'Lead Generation',
+      description: 'High-converting funnels, landing experiences, and capture systems that turn visitors into qualified opportunities.',
+      link: '/services',
+    },
+    {
+      icon: Briefcase,
+      title: 'Business Consultancy',
+      description: 'Practical guidance on digital strategy, process improvement, and technology decisions that support growth.',
+      link: '/services',
+    },
+    {
+      icon: Megaphone,
+      title: 'Digital Marketing',
+      description: 'Performance-focused campaigns and content strategies that strengthen brand visibility and customer engagement.',
+      link: '/services',
     },
   ];
 
@@ -101,83 +103,104 @@ const Home: React.FC = () => {
     { number: '99%', label: 'Client Satisfaction', icon: Star },
   ];
 
+  const industries = [
+    { icon: Heart, label: 'Healthcare' },
+    { icon: Building2, label: 'Real Estate' },
+    { icon: ShoppingCart, label: 'E-commerce' },
+    { icon: Car, label: 'Automotive' },
+    { icon: GraduationCap, label: 'Education' },
+    { icon: Factory, label: 'Manufacturing' },
+    { icon: Leaf, label: 'Agriculture' },
+    { icon: Shield, label: 'Government' },
+  ];
+
+  const process = [
+    { step: '01', title: 'Discover', description: 'Understand goals, users, and challenges.', icon: Search },
+    { step: '02', title: 'Strategize', description: 'Define roadmap, architecture, and UX.', icon: Lightbulb },
+    { step: '03', title: 'Develop', description: 'Build secure, scalable product features.', icon: Code },
+    { step: '04', title: 'Launch', description: 'Deploy, test, and go live with confidence.', icon: Rocket },
+    { step: '05', title: 'Grow', description: 'Optimize, support, and scale continuously.', icon: TrendingUp },
+  ];
+
+  const techStack = [
+    { name: 'AI / ML', icon: Brain },
+    { name: 'React', icon: Layers },
+    { name: '.NET', icon: Server },
+    { name: 'Node.js', icon: Code },
+    { name: 'Azure', icon: Cloud },
+    { name: 'AWS', icon: Cloud },
+  ];
+
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden mt-4">
-        {/* Background Video */}
+      {/* Hero */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#050816]">
         <video
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           muted
           loop
           playsInline
-          src="/slidervideo.mp4"
+          src="./slidervideo.mp4"
         />
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
-        {/* Color gradient tint for visual depth */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-octazen-800/40 via-transparent to-transparent mix-blend-multiply" />
-        <div className="container-custom relative z-10 mt-4">
-          <div className="text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050816]/80 via-black/65 to-[#050816]/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(42,178,242,0.18),_transparent_55%)]" />
+
+        <div className="container-custom relative z-10 pt-24 pb-16">
+          <div className="text-center max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-2xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-relaxed drop-shadow-[0_3px_10px_rgba(0,0,0,0.9)]"
+              transition={{ duration: 0.55 }}
+              className="flex justify-center mb-7"
+            >
+              <Tagline />
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 36, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             >
               Transforming Ideas Into
-               <span className="block mt-4" style={{ color: '#76d3ff' }}>
-                <span className="typing ml-0" style={{ color: '#76d3ff' }}>
-                  {"Digital Reality".split("").map((ch, i) => (
-                    <span
-                      key={i}
-                      className="dot inline-block"
-                      style={{ animationDelay: `${i * 0.08}s` }}
-                    >
+              <span className="block mt-3 text-[#76d3ff]">
+                <span className="typing">
+                  {"Digital Reality".split('').map((ch, i) => (
+                    <span key={i} className="dot inline-block" style={{ animationDelay: `${i * 0.08}s` }}>
                       {ch === ' ' ? '\u00A0' : ch}
                     </span>
                   ))}
                 </span>
               </span>
             </motion.h1>
-            
+
             <motion.p
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl md:text-2xl text-gray-100 mb-8 max-w-3xl mx-auto leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="text-lg md:text-xl text-slate-200 mb-9 max-w-3xl mx-auto leading-relaxed min-h-[3.5rem]"
             >
               {typedSubText}
-              {typedSubText.length < subMessages[subIdx].length && (
-                <span className="caret ml-0.5" />
-              )}
+              {typedSubText.length < subMessages[subIdx].length && <span className="caret ml-0.5" />}
             </motion.p>
-            
+
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-4 justify-center items-center"
             >
               <Link to="/about">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="btn-primary flex items-center space-x-2"
-                >
+                <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn-primary flex items-center space-x-2">
                   <span>Get Started</span>
-                  <ArrowRight size={20} />
+                  <ArrowRight size={18} />
                 </motion.button>
               </Link>
               <Link to="/services">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="btn-secondary flex items-center space-x-2"
-                >
+                <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} className="btn-secondary flex items-center space-x-2">
                   <span>Our Services</span>
-                  <ArrowRight size={20} />
+                  <ArrowRight size={18} />
                 </motion.button>
               </Link>
             </motion.div>
@@ -185,147 +208,242 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white">
-        <div className="container-custom">
-          {/* Context heading before stats cards */}
-          <div className="mb-8">
-            <p
-              className="text-base md:text-lg text-gray-700 max-w-4xl mx-auto leading-8"
-              style={{ textAlign: 'justify' }}
-            >
-              <span className="font-semibold" style={{ color: '#246a9b' }}>Octazen Technologies</span> is a fast-growing and forward-thinking IT Startup specializing in custom Mobile and Web development. Founded in 2024 by seasoned industry professionals, our mission is to <span className="font-semibold" style={{ color: '#246a9b' }}>create innovative, scalable, and user-focused software solutions</span> that help businesses thrive in the digital era.
-            </p>
-            <p
-              className="text-base md:text-lg text-gray-700 max-w-4xl mx-auto leading-8 mt-4"
-              style={{ textAlign: 'justify' }}
-            >
-              We believe in designing solutions that bridge the gap between technology and human experience. Our core philosophy revolves around <span className="font-semibold" style={{ color: '#246a9b' }}>understanding business challenges, identifying opportunities, and developing impactful digital products</span> that deliver measurable success.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* Intro + Stats */}
+      <section className="py-16 md:py-24 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(42,178,242,0.12),_transparent_55%)]" />
+          <div className="absolute -left-24 top-1/3 w-72 h-72 rounded-full bg-[#2ab2f2]/10 blur-3xl" />
+          <div className="absolute -right-16 bottom-10 w-80 h-80 rounded-full bg-[#246a9b]/20 blur-3xl" />
+        </div>
+
+        <div className="container-custom relative">
+          <Reveal className="mb-12 md:mb-14 max-w-5xl mx-auto">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-7 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
+              <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-[#76d3ff] via-[#2ab2f2] to-[#1f4e79]" />
+              <div className="absolute -top-20 right-0 w-56 h-56 rounded-full bg-[#2ab2f2]/10 blur-3xl pointer-events-none" />
+
+              <p className="text-[#2ab2f2] text-xs md:text-sm font-semibold tracking-[0.22em] uppercase mb-4">
+                Company Overview
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-5 leading-snug">
+                Building digital products that help businesses{' '}
+                <span className="text-[#76d3ff]">move faster</span>
+              </h2>
+              <p className="text-base md:text-lg text-slate-300 leading-8">
+                <span className="font-semibold text-[#2ab2f2]">Octazen Technologies</span> is a fast-growing and forward-thinking IT startup specializing in AI &amp; ML solutions, SaaS platforms, software development, lead generation, business consultancy, and digital marketing. Founded in 2024 by seasoned industry professionals, our mission is to <span className="font-semibold text-[#2ab2f2]">create innovative, scalable, and user-focused digital solutions</span> that help businesses thrive in the digital era.
+              </p>
+              <p className="text-base md:text-lg text-slate-300 leading-8 mt-4">
+                We believe in designing solutions that bridge the gap between technology and human experience. Our core philosophy revolves around <span className="font-semibold text-[#2ab2f2]">understanding business challenges, identifying opportunities, and developing impactful digital products</span> that deliver measurable success.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="text-center mb-8">
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-2">Impact Snapshot</p>
+            <h3 className="text-xl md:text-2xl font-bold text-white section-fade-line">Results that speak for us</h3>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5" stagger={0.1}>
             {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="group text-center rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:bg-[#f4f8fb] hover:shadow-md"
-              >
-                <div className={`mx-auto mb-4 w-20 h-20 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110` }>
-                  <stat.icon size={44} className="text-[#1f4e79] transition-colors duration-300 group-hover:text-[#246a9b]" />
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-octazen-800 mb-2 transition-colors duration-300 group-hover:text-[#246a9b]">
-                  {stat.number}
-                </div>
-                <div className="text-gray-600 transition-colors duration-300 group-hover:text-gray-800">{stat.label}</div>
-              </motion.div>
+              <StaggerItem key={stat.label}>
+                <motion.div
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+                  className="relative h-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.02] p-5 md:p-6 text-center group"
+                >
+                  <div
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(circle at top, rgba(42,178,242,0.18), transparent 65%)',
+                    }}
+                  />
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-px bg-gradient-to-r from-transparent via-[#76d3ff] to-transparent opacity-70" />
+
+                  <div className="relative mx-auto mb-4 w-12 h-12 md:w-14 md:h-14 rounded-xl icon-chip flex items-center justify-center group-hover:scale-110 transition-transform glow-pulse">
+                    <stat.icon size={24} className="text-[#2ab2f2]" />
+                  </div>
+                  <motion.div
+                    className="relative text-3xl md:text-4xl font-bold text-white mb-1 tracking-tight"
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.15 + index * 0.05, duration: 0.45 }}
+                    viewport={{ once: true }}
+                  >
+                    {stat.number}
+                  </motion.div>
+                  <div className="relative text-xs md:text-sm text-slate-400 font-medium tracking-wide">
+                    {stat.label}
+                  </div>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      {/* Services Section */}
+      {/* Core Solutions */}
       <section className="section-padding gradient-bg">
         <div className="container-custom">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-14"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Our Key Services
-            </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We offer comprehensive technology solutions to help your business grow and succeed in the digital age.
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">What We Deliver</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Our Core Solutions</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+              Comprehensive technology solutions designed to help your business grow and succeed in the digital age.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="group relative rounded-xl p-8 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-md overflow-hidden bg-cover bg-center"
-                style={{ backgroundImage: "url('/crdback1.avif')" }}
-              >
-                <div className="absolute inset-0 bg-white/40 group-hover:bg-white/25 transition-colors duration-300" />
-                <div className="relative z-10">
-                  <div className={`w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center mb-6 transition-colors duration-300 group-hover:bg-[#d9ecfb]`}>
-                    <service.icon size={40} className="text-[#246a9b] transition-colors duration-300 group-hover:text-[#1f4e79]" />
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" stagger={0.09}>
+            {services.map((service) => (
+              <StaggerItem key={service.title}>
+                <motion.div
+                  whileHover={{ y: -10, scale: 1.01 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                  className="glass-card p-7 group h-full"
+                >
+                  <div className="w-14 h-14 rounded-2xl icon-chip flex items-center justify-center mb-5 shadow-[0_0_24px_rgba(42,178,242,0.25)] group-hover:shadow-[0_0_32px_rgba(42,178,242,0.4)] transition-shadow icon-float">
+                    <service.icon size={28} className="text-[#2ab2f2]" />
                   </div>
-                  <h3 className="text-xl font-semibold text-[#246a9b] mb-4 transition-colors duration-300 group-hover:text-[#1f4e79]">
+                  <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-[#2ab2f2] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-              </motion.div>
+                  <p className="text-slate-400 leading-relaxed mb-5">{service.description}</p>
+                  <Link
+                    to={service.link}
+                    className="inline-flex items-center gap-2 text-[#2ab2f2] text-sm font-medium hover:gap-3 transition-all"
+                  >
+                    Explore {service.title}
+                    <ArrowRight size={16} />
+                  </Link>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        className="py-16 relative"
-        style={{
-          backgroundImage: "url('/c2a.webp')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="absolute inset-0 bg-black/75" />
-        <div className="container-custom relative">
-          <div className="text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold mb-6"
-              style={{ color: '#76d3ff' }}
-            >
-              Ready to Start Your Project?
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
-            >
-              Let's discuss how we can help transform your business with innovative technology solutions.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-            >
-              <Link to="/contact">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white text-octazen-800 font-medium py-3 px-8 rounded-lg hover:bg-gray-50 transition-colors duration-300"
+      {/* Industries */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <Reveal className="text-center mb-12">
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">Industries</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Why Choose Octazen?</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto mt-6">
+              Deep domain experience across sectors, with solutions tailored to real business challenges.
+            </p>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4" stagger={0.05}>
+            {industries.map((item) => (
+              <StaggerItem key={item.label}>
+                <motion.div
+                  whileHover={{ y: -6, scale: 1.04 }}
+                  className="glass-card p-4 text-center group h-full"
                 >
-                  Contact Us Today
-                </motion.button>
-              </Link>
-            </motion.div>
-          </div>
+                  <div className="mx-auto mb-3 w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#2ab2f2]/15 transition-colors">
+                    <item.icon size={22} className="text-white group-hover:text-[#2ab2f2] transition-colors" />
+                  </div>
+                  <div className="text-xs text-slate-300 font-medium">{item.label}</div>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <Reveal delay={0.15} className="text-center mt-8">
+            <Link to="/industries" className="inline-flex items-center gap-2 text-[#2ab2f2] font-medium hover:gap-3 transition-all">
+              View all industries <ArrowRight size={16} />
+            </Link>
+          </Reveal>
         </div>
       </section>
+
+      {/* Process */}
+      <section className="section-padding gradient-bg">
+        <div className="container-custom">
+          <Reveal className="text-center mb-14">
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">How We Work</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Our Process</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto mt-6">
+              A clear, collaborative path from idea to launch and continuous growth.
+            </p>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative" stagger={0.1}>
+            {process.map((item) => (
+              <StaggerItem key={item.title} className="relative text-center">
+                <motion.div whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
+                  <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-[#2ab2f2] to-[#1f4e79] flex items-center justify-center shadow-[0_0_28px_rgba(42,178,242,0.35)] glow-pulse">
+                    <item.icon size={26} className="text-white" />
+                  </div>
+                  <div className="text-xs font-semibold text-[#2ab2f2] mb-2">{item.step}</div>
+                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-400 leading-relaxed">{item.description}</p>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* Technology Stack */}
+      <section className="py-16 md:py-20">
+        <div className="container-custom">
+          <Reveal className="text-center mb-12">
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">Capabilities</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Technology Stack</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto mt-6">
+              Modern, proven technologies to build reliable and future-ready products.
+            </p>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4" stagger={0.06}>
+            {techStack.map((tech) => (
+              <StaggerItem key={tech.name}>
+                <motion.div
+                  whileHover={{ y: -8, scale: 1.04 }}
+                  className="glass-card p-5 text-center group h-full"
+                >
+                  <div className="mx-auto mb-3 w-12 h-12 rounded-xl icon-chip flex items-center justify-center icon-float">
+                    <tech.icon size={24} className="text-[#2ab2f2]" />
+                  </div>
+                  <div className="text-sm font-semibold text-white group-hover:text-[#2ab2f2] transition-colors">
+                    {tech.name}
+                  </div>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </Stagger>
+
+          <Reveal delay={0.15} className="text-center mt-8">
+            <Link to="/technologies" className="inline-flex items-center gap-2 text-[#2ab2f2] font-medium hover:gap-3 transition-all">
+              Explore full technology stack <ArrowRight size={16} />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <CaseStudiesSection
+        showAllDetails={false}
+        heading="Projects & Case Studies"
+        subheading="We successfully delivered a Healthcare System and a Courier System as web portals with mobile applications for both iOS and Android—built for real operations, real users, and measurable outcomes."
+      />
+
+      <CtaBand
+        title="Ready to Start Your Project?"
+        description="Let's discuss how we can help transform your business with innovative technology solutions."
+        secondaryText="Share your goals, timeline, and current challenges—we'll respond with clear next steps and a practical approach."
+        buttonText="Contact Us Today"
+        buttonTo="/contact"
+        emailNote="contact@octazentechnologies.com"
+      />
     </div>
   );
 };
 
-export default Home; 
+export default Home;

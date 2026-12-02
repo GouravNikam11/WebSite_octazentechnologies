@@ -1,13 +1,17 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  Code, Smartphone, Database, Cloud, Shield, Zap, 
-  Settings, Palette, Search, 
-  ArrowRight, CheckCircle 
+import {
+  Code, Cloud, Brain, Target, Briefcase, Megaphone,
+  Settings, Palette, Search,
+  ArrowRight, CheckCircle
 } from 'lucide-react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import Tagline from '../components/Tagline';
+import CaseStudiesSection from '../components/CaseStudiesSection';
+import CtaBand from '../components/CtaBand';
+import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
 const Services: React.FC = () => {
   useEffect(() => {
@@ -20,93 +24,105 @@ const Services: React.FC = () => {
 
   const services = [
     {
-      icon: Code,
-      title: 'Custom Software Development',
-      description: 'Tailored software solutions designed to meet your specific business requirements and challenges.',
+      icon: Brain,
+      title: 'AI & ML Solutions',
+      description:
+        'We apply artificial intelligence and machine learning where they create measurable business value—automating repetitive work, improving decisions, and personalising customer experiences. Our team takes ideas from experimentation into production with the integrations, monitoring, and safeguards needed for reliable use. The result is intelligent capability embedded in your products and operations, not isolated demos.',
       features: [
-        'Web Application Development',
-        'Desktop Software Solutions',
-        'API Development & Integration',
-        'Legacy System Modernization',
-        'Custom Business Logic Implementation',
-        'Scalable Architecture Design'
+        'Predictive Analytics & Forecasting',
+        'Natural Language Processing',
+        'Recommendation Systems',
+        'Chatbots & Conversational AI',
+        'Generative AI & LLM Integration',
+        'Computer Vision Solutions',
+        'Intelligent Process Automation',
+        'Model Training, Deployment & Monitoring',
       ],
-      color: 'bg-blue-500',
       delay: 0,
     },
     {
-      icon: Smartphone,
-      title: 'Mobile App Development',
-      description: 'Native and cross-platform mobile applications for iOS and Android platforms.',
+      icon: Cloud,
+      title: 'SaaS',
+      description:
+        'We design and build SaaS products for web and mobile that scale with your users, subscriptions, and feature roadmap. From multi-tenant architecture to billing-ready workflows and polished interfaces, we help you launch faster and operate with confidence. Whether you are validating an MVP or strengthening a live platform, we focus on reliability, usability, and growth-ready foundations.',
       features: [
-        'iOS App Development',
-        'Android App Development',
-        'Cross-platform Solutions (React Native, Flutter)',
-        'App Store Optimization',
-        'Mobile UI/UX Design',
-        'App Maintenance & Updates'
+        'Multi-tenant SaaS Architecture',
+        'Web Dashboards & Customer Portals',
+        'iOS & Android SaaS Applications',
+        'Subscription & Role-based Access',
+        'API-first Product Design',
+        'Cloud Hosting & Scalability',
+        'Admin Panels & Analytics',
+        'Ongoing Product Iteration & Support',
       ],
-      color: 'bg-green-500',
       delay: 0.1,
     },
     {
-      icon: Database,
-      title: 'Data Solutions',
-      description: 'Comprehensive data management, analytics, and business intelligence services.',
+      icon: Code,
+      title: 'Software Development',
+      description:
+        'We design and build custom software around the way your business actually works—from customer-facing platforms to internal tools. Every solution is engineered for performance, maintainability, and long-term growth, with clear communication throughout delivery. Our experience includes healthcare and courier systems delivered as web portals with iOS and Android applications.',
       features: [
-        'Database Design & Optimization',
-        'Data Migration & Integration',
-        'Business Intelligence & Analytics',
-        'Data Warehousing',
-        'ETL Process Development',
-        'Data Security & Compliance'
+        'Custom Web Application Development',
+        'Mobile App Development (iOS & Android)',
+        'API Development & Integration',
+        'Legacy System Modernization',
+        'Workflow Automation & Dashboards',
+        'Scalable Architecture Design',
+        'Quality Assurance & Testing',
+        'Maintenance & Continuous Improvement',
       ],
-      color: 'bg-purple-500',
       delay: 0.2,
     },
     {
-      icon: Cloud,
-      title: 'Cloud Services',
-      description: 'Cloud infrastructure, migration, and managed services for modern businesses.',
+      icon: Target,
+      title: 'Lead Generation',
+      description:
+        'We help you attract, capture, and convert the right prospects with digital experiences built for clarity and action. From landing pages and lead forms to nurture-ready workflows, we align messaging, design, and tracking so your pipeline becomes more predictable. Our approach connects marketing touchpoints with practical technology so leads do not get lost between channels.',
       features: [
-        'Cloud Migration & Strategy',
-        'AWS, Azure, Google Cloud Solutions',
-        'Serverless Architecture',
-        'Cloud Security & Compliance',
-        'DevOps & CI/CD Implementation',
-        'Cloud Cost Optimization'
+        'High-converting Landing Pages',
+        'Lead Capture Forms & CTAs',
+        'CRM & Funnel Integration',
+        'Campaign Tracking & Attribution',
+        'A/B Testing & Conversion Optimization',
+        'Automated Lead Routing',
+        'Lead Magnets & Content Funnels',
+        'Performance Reporting Dashboards',
       ],
-      color: 'bg-orange-500',
       delay: 0.3,
     },
     {
-      icon: Shield,
-      title: 'Cybersecurity',
-      description: 'Comprehensive security solutions to protect your digital assets and infrastructure.',
+      icon: Briefcase,
+      title: 'Business Consultancy',
+      description:
+        'We partner with leadership teams to clarify digital priorities, improve processes, and choose technology that supports real growth. Our consultancy blends business understanding with technical depth, so recommendations are practical, sequenced, and ready to execute. From discovery workshops to roadmap planning, we help you reduce risk and move forward with confidence.',
       features: [
-        'Security Audits & Assessments',
-        'Penetration Testing',
-        'Security Architecture Design',
-        'Compliance & Governance',
-        'Incident Response Planning',
-        'Security Training & Awareness'
+        'Digital Transformation Roadmaps',
+        'Process & Operations Assessment',
+        'Technology Stack Advisory',
+        'Product Discovery Workshops',
+        'MVP Planning & Prioritization',
+        'Vendor & Build-vs-Buy Guidance',
+        'Delivery Process Improvement',
+        'KPI Definition & Success Metrics',
       ],
-      color: 'bg-red-500',
       delay: 0.4,
     },
     {
-      icon: Zap,
-      title: 'AI & Machine Learning',
-      description: 'Cutting-edge artificial intelligence and machine learning solutions.',
+      icon: Megaphone,
+      title: 'Digital Marketing',
+      description:
+        'We create digital marketing programs that strengthen brand presence and drive meaningful engagement across the channels your audience actually uses. Strategy, creative, and performance tracking work together so campaigns are measurable and continuously improved. Whether you need awareness, lead flow, or stronger digital storytelling, we keep every initiative aligned to business outcomes.',
       features: [
-        'Predictive Analytics',
-        'Natural Language Processing',
-        'Computer Vision Solutions',
-        'Recommendation Systems',
-        'Chatbot Development',
-        'AI Model Training & Deployment'
+        'Brand & Messaging Strategy',
+        'Social Media Marketing',
+        'Search Engine Optimization (SEO)',
+        'Paid Campaigns & Media Support',
+        'Content Creation & Campaign Assets',
+        'Email Marketing Journeys',
+        'Analytics & Performance Insights',
+        'Landing Page & Funnel Optimization',
       ],
-      color: 'bg-indigo-500',
       delay: 0.5,
     },
   ];
@@ -115,219 +131,224 @@ const Services: React.FC = () => {
     {
       step: '01',
       title: 'Discovery & Planning',
-      description: 'We start by understanding your business needs, goals, and technical requirements.',
+      description:
+        'We begin with workshops and stakeholder interviews to understand your goals, users, constraints, and success metrics. The outcome is a clear scope, prioritised roadmap, and realistic timeline and budget, so everyone starts aligned.',
       icon: Search,
     },
     {
       step: '02',
       title: 'Design & Architecture',
-      description: 'Our team creates detailed technical specifications and user experience designs.',
+      description:
+        'Our designers and architects translate requirements into wireframes, interactive prototypes, and a technical blueprint. We validate key decisions early, covering user experience, data models, integrations, and security, to avoid costly changes later.',
       icon: Palette,
     },
     {
       step: '03',
       title: 'Development & Testing',
-      description: 'We build your solution using best practices and rigorous testing methodologies.',
+      description:
+        'We build in iterative sprints with regular demos, so you see working software throughout, not just at the end. Automated and manual testing, code reviews, and performance checks keep quality high as features come together.',
       icon: Code,
     },
     {
       step: '04',
       title: 'Deployment & Support',
-      description: 'We deploy your solution and provide ongoing maintenance and support.',
+      description:
+        'We handle release planning, production deployment, and user onboarding, then stay on as your partner. Ongoing monitoring, maintenance, and enhancements keep your solution secure, fast, and aligned with your evolving business.',
       icon: Settings,
     },
   ];
 
   return (
-    <div className="min-h-screen pt-20">
+    <div className="min-h-screen pt-14 md:pt-20">
       {/* Hero Section with background video */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden bg-[#050816]">
         <video
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 z-0 w-full h-full object-cover"
           autoPlay
           muted
           loop
           playsInline
-          src="/services.mp4"
+          preload="auto"
+          src="./services.mp4"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-b from-[#050816]/80 via-black/65 to-[#050816]/90" />
+        <div className="absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_top,_rgba(42,178,242,0.18),_transparent_55%)]" />
         <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-10"
-          >
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              Our <span className="text-[#76d3ff]">Services</span>
-            </h1>
-            <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
-              We offer comprehensive technology solutions to help your business grow,
-              innovate, and succeed in the digital age.
+          <div className="text-center max-w-4xl mx-auto">
+            <HeroReveal className="flex justify-center mb-6">
+              <Tagline />
+            </HeroReveal>
+            <HeroReveal delay={0.12}>
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+                Our <span className="text-[#76d3ff]">Services</span>
+              </h1>
+            </HeroReveal>
+            <HeroReveal delay={0.24}>
+              <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
+                We offer end-to-end services that help your business grow, innovate, and succeed in
+                the digital age. From AI &amp; ML solutions and SaaS platforms to software
+                development, lead generation, business consultancy, and digital marketing, Octazen
+                brings strategy and execution together. Every engagement is shaped around clear goals,
+                practical delivery, and long-term value.
+              </p>
+            </HeroReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Intro Section */}
+      <section className="section-padding">
+        <div className="container-custom">
+          <Reveal className="glass-card p-8 md:p-12 max-w-5xl mx-auto" direction="scale">
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3 text-center">
+              How We Deliver
             </p>
-          </motion.div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center section-fade-line">
+              A Delivery Approach Built on <span className="text-[#76d3ff]">Clarity &amp; Trust</span>
+            </h2>
+            <Stagger className="space-y-6 text-slate-300 text-lg leading-relaxed" stagger={0.15}>
+              <StaggerItem>
+                <p>
+                  At Octazen Technologies, we treat every project as a partnership. We begin by
+                  learning your business, your customers, and the outcomes you care about, then we
+                  translate that understanding into a practical technical plan. Our cross-functional
+                  teams of engineers, designers, and quality specialists work in short, transparent
+                  iterations, so you always know what has been built, what is next, and how it
+                  supports your goals.
+                </p>
+              </StaggerItem>
+              <StaggerItem>
+                <p>
+                  Quality, security, and scalability are part of our definition of done, not
+                  afterthoughts. Alongside product engineering, we support growth through lead
+                  generation, consultancy, and digital marketing so technology and commercial
+                  outcomes stay aligned. We have also delivered a Healthcare System with a web
+                  portal and iOS and Android apps, as well as courier and logistics platforms,
+                  proving we can coordinate web, mobile, and cloud into one dependable experience.
+                  Clear communication, honest timelines, and dedicated post-launch support mean
+                  you can focus on growing your business while we keep your technology and
+                  go-to-market moving forward.
+                </p>
+              </StaggerItem>
+            </Stagger>
+          </Reveal>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="section-padding bg-white">
+      <section className="section-padding pt-0 md:pt-0">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {services.map((service, index) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: service.delay }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="bg-white rounded-xl p-8 shadow-lg card-hover border border-gray-100"
-              >
-                <div className="flex items-start space-x-4 mb-6">
-                  <div className="w-16 h-16 rounded-xl bg-[#e9f2fa] ring-1 ring-[#c9e0f5] flex items-center justify-center flex-shrink-0">
-                    <service.icon size={40} className="text-[#246a9b]" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-600 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-gray-900 mb-4">What we offer:</h4>
-                  {service.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-center space-x-3">
-                      <CheckCircle size={20} className="flex-shrink-0 text-[#246a9b]" />
-                      <span className="text-gray-600">{feature}</span>
+          <Reveal className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">
+              What We <span className="text-[#76d3ff]">Offer</span>
+            </h2>
+            <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
+              Six core capabilities that work independently or together, so you can start with
+              the service you need most and expand as your ambitions grow.
+            </p>
+          </Reveal>
+
+          <Stagger className="grid grid-cols-1 lg:grid-cols-2 gap-12" stagger={0.1}>
+            {services.map((service) => (
+              <StaggerItem key={service.title}>
+                <motion.div
+                  whileHover={{ y: -10 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                  className="glass-card p-8 h-full"
+                >
+                  <div className="flex items-start space-x-4 mb-6">
+                    <div className="w-16 h-16 rounded-xl icon-chip flex items-center justify-center flex-shrink-0 icon-float glow-pulse">
+                      <service.icon size={40} className="text-[#2ab2f2]" />
                     </div>
-                  ))}
-                </div>
-              </motion.div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white mb-2">
+                        {service.title}
+                      </h3>
+                      <p className="text-slate-400 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-white mb-4">What we offer:</h4>
+                    {service.features.map((feature, featureIndex) => (
+                      <motion.div
+                        key={featureIndex}
+                        initial={{ opacity: 0, x: -12 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ delay: featureIndex * 0.04, duration: 0.35 }}
+                        viewport={{ once: true }}
+                        className="flex items-center space-x-3"
+                      >
+                        <CheckCircle size={20} className="flex-shrink-0 text-[#2ab2f2]" />
+                        <span className="text-slate-300">{feature}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* Process Section */}
       <section className="section-padding gradient-bg">
         <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Our Development Process
+          <Reveal className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">
+              Our Development <span className="text-[#76d3ff]">Process</span>
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              We follow a proven methodology to ensure your project is delivered on time, 
-              within budget, and exceeds your expectations.
+            <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
+              We follow a proven, transparent methodology so your project is delivered on time,
+              within budget, and beyond expectations. Each phase has clear deliverables and
+              review points, keeping you informed and in control from kickoff to launch and
+              beyond.
             </p>
-          </motion.div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" stagger={0.1}>
             {process.map((step, index) => (
-              <motion.div
-                key={step.step}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="relative">
-                  <div className="w-20 h-20 bg-octazen-800 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <step.icon size={32} className="text-white" />
+              <StaggerItem key={step.step}>
+                <motion.div whileHover={{ y: -8 }} className="glass-card p-6 text-center h-full">
+                  <div className="relative">
+                    <div className="w-20 h-20 icon-chip rounded-full flex items-center justify-center mx-auto mb-6 glow-pulse">
+                      <step.icon size={32} className="text-[#2ab2f2]" />
+                    </div>
+                    {index < process.length - 1 && (
+                      <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-[#2ab2f2]/30 transform translate-x-4"></div>
+                    )}
                   </div>
-                  {index < process.length - 1 && (
-                    <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-octazen-200 transform translate-x-4"></div>
-                  )}
-                </div>
-                <div className="text-sm font-semibold text-octazen-800 mb-2">
-                  {step.step}
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">
-                  {step.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.div>
+                  <div className="text-sm font-semibold text-[#2ab2f2] mb-2">
+                    {step.step}
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-4">
+                    {step.title}
+                  </h3>
+                  <p className="text-slate-400 leading-relaxed">
+                    {step.description}
+                  </p>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      {/* CTA Section with background image */}
-      <section
-        className="py-16 relative"
-        style={{
-          backgroundImage: "url('/c2a.webp')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="absolute inset-0 bg-black/75" />
-        <div className="container-custom relative">
-          <div className="text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold mb-6"
-              style={{ color: '#76d3ff' }}
-            >
-              Ready to Get Started?
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-xl text-gray-100 mb-8 max-w-2xl mx-auto"
-            >
-              Let's discuss your project requirements and how we can help bring your vision to life.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-            >
-              <Link to="/contact">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white text-octazen-800 font-medium py-3 px-8 rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center space-x-2"
-                >
-                  <span>Start Your Project</span>
-                  <ArrowRight size={20} />
-                </motion.button>
-              </Link>
-              <Link to="/industries">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="border-2 border-white text-white font-medium py-3 px-8 rounded-lg hover:bg-white hover:text-octazen-800 transition-colors duration-300"
-                >
-                  View Industries
-                </motion.button>
-              </Link>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* Case Studies teaser */}
+      <CaseStudiesSection showAllDetails={false} />
+
+      <CtaBand
+        title="Ready to Get Started?"
+        description="Tell us whether you need AI & ML, SaaS, software development, lead generation, consultancy, or digital marketing—and we will help shape the right plan."
+        secondaryText="Share your goals with our team and we will respond with a clear approach, honest estimates, and the right next steps."
+        buttonText="Start Your Project"
+        buttonTo="/contact"
+        emailNote="contact@octazentechnologies.com"
+      />
     </div>
   );
 };
 
-export default Services; 
+export default Services;

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Linkedin } from 'lucide-react';
 import Logo from './Logo';
+import Tagline from './Tagline';
+import { Reveal } from './Reveal';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -10,13 +12,19 @@ const Footer: React.FC = () => {
   const footerLinks = {
     company: [
       { name: 'About Us', path: '/about' },
+      { name: 'Industries', path: '/industries' },
+      { name: 'Technologies', path: '/technologies' },
+      { name: 'Case Studies', path: '/case-studies' },
       { name: 'Careers', path: '/careers' },
       { name: 'Contact', path: '/contact' },
     ],
     services: [
-      { name: 'Services', path: '/services' },
-      { name: 'Industries', path: '/industries' },
-      { name: 'Technologies', path: '/technologies' },
+      { name: 'AI & ML Solutions', path: '/services' },
+      { name: 'SaaS', path: '/services' },
+      { name: 'Software Development', path: '/services' },
+      { name: 'Lead Generation', path: '/services' },
+      { name: 'Business Consultancy', path: '/services' },
+      { name: 'Digital Marketing', path: '/services' },
     ],
   };
 
@@ -79,114 +87,91 @@ const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="bg-[#050816] text-white border-t border-white/10">
       <div className="container-custom">
         <div className="section-padding pb-6 md:pb-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-8">
             {/* Company Info */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="mb-6">
-                {/* <Logo size="md" showText={true} className="text-white" /> */}
-                    <img
-                      src="/octazen1.png"
-                      width={"200px"}
-                      alt="Octazen Logo"
-                      className="w-fulls h-full object-contain"
-                    />
+            <Reveal className="text-center md:text-left flex flex-col items-center md:items-start">
+              <div className="mb-6 flex justify-center md:justify-start w-full">
+                <Logo size="md" className="justify-center md:justify-start mx-auto md:mx-0" />
               </div>
-              <p className="text-gray-300 mb-6 leading-relaxed">
-                Empowering businesses with innovative technology solutions. 
-                We transform ideas into digital reality.
+              <div className="mb-4 flex justify-center md:justify-start w-full">
+                <Tagline />
+              </div>
+              <p className="text-gray-300 mb-6 leading-relaxed max-w-md md:max-w-none">
+                Empowering businesses with AI &amp; ML, SaaS, software development,
+                lead generation, consultancy, and digital marketing. We transform ideas into digital reality.
               </p>
-              <div className="space-y-3">
+              <div className="space-y-3 inline-flex flex-col items-center md:items-start">
                 <div className="flex items-center space-x-3 text-gray-300">
-                  <Mail size={18} />
+                  <Mail size={18} className="shrink-0" />
                   <a 
                     href="mailto:contact@octazentechnologies.com"
-                    className="hover:text-blue-400 transition-colors duration-200"
+                    className="hover:text-[#2ab2f2] transition-colors duration-200"
                   >
                     contact@octazentechnologies.com
                   </a>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-300">
-                  <Phone size={18} />
+                  <Phone size={18} className="shrink-0" />
                   <a 
                     href="tel:+918087325950"
-                    className="hover:text-blue-400 transition-colors duration-200"
+                    className="hover:text-[#2ab2f2] transition-colors duration-200"
                   >
                     +91 808 732 5950
                   </a>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-300">
-                  <MapPin size={18} />
+                  <MapPin size={18} className="shrink-0" />
                   <span>Pune & Kolhapur, Maharashtra, India</span>
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
 
-            {/* Company Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="mt-8 lg:mt-12"
-            >
-              <h3 className="text-lg font-semibold mb-6">Company</h3>
-              <ul className="space-y-3">
-                {footerLinks.company.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="flex items-center space-x-2 text-gray-300 hover:text-blue-400 transition-colors duration-200"
-                    >
-                      <TriangleArrowIcon />
-                      <span>{link.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            {/* Company + Services: 50/50 on mobile */}
+            <div className="grid grid-cols-2 gap-4 mt-8 lg:mt-0 lg:contents">
+              {/* Company Links */}
+              <Reveal delay={0.1} className="lg:mt-12 text-left flex flex-col items-start min-w-0">
+                <h3 className="text-lg font-semibold mb-6">Company</h3>
+                <ul className="space-y-3 w-full">
+                  {footerLinks.company.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        to={link.path}
+                        className="flex items-center space-x-2 text-gray-300 hover:text-[#2ab2f2] transition-colors duration-200 text-sm sm:text-base"
+                      >
+                        <TriangleArrowIcon />
+                        <span>{link.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
 
-            {/* Services Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="mt-8 lg:mt-12"
-            >
-              <h3 className="text-lg font-semibold mb-6">Services</h3>
-              <ul className="space-y-3">
-                {footerLinks.services.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      to={link.path}
-                      className="flex items-center space-x-2 text-gray-300 hover:text-blue-400 transition-colors duration-200"
-                    >
-                      <TriangleArrowIcon />
-                      <span>{link.name}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+              {/* Services Links */}
+              <Reveal delay={0.18} className="lg:mt-12 text-left flex flex-col items-start min-w-0">
+                <h3 className="text-lg font-semibold mb-6">Services</h3>
+                <ul className="space-y-3 w-full">
+                  {footerLinks.services.map((link) => (
+                    <li key={link.name}>
+                      <Link
+                        to={link.path}
+                        className="flex items-center space-x-2 text-gray-300 hover:text-[#2ab2f2] transition-colors duration-200 text-sm sm:text-base"
+                      >
+                        <TriangleArrowIcon />
+                        <span>{link.name}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            </div>
 
             {/* Social Links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="mt-8 lg:mt-12"
-            >
+            <Reveal delay={0.26} className="mt-8 lg:mt-12 text-center md:text-left flex flex-col items-center md:items-start">
               <h3 className="text-lg font-semibold mb-6">Connect Us</h3>
-              <div className="flex space-x-4">
+              <div className="flex justify-center md:justify-start space-x-4">
                 {socialLinks.map((social) => (
                   <motion.a
                     key={social.label}
@@ -195,7 +180,7 @@ const Footer: React.FC = () => {
                     rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-octazen-800 transition-colors duration-200"
+                    className="w-10 h-10 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-[#246a9b] hover:border-[#2ab2f2]/40 transition-colors duration-200"
                     aria-label={social.label}
                   >
                     {social.isComponent ? (
@@ -206,22 +191,16 @@ const Footer: React.FC = () => {
                   </motion.a>
                 ))}
               </div>
-            </motion.div>
+            </Reveal>
           </div>
 
           {/* Bottom Bar */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
-            className="border-t border-gray-800 mt-8 pt-6"
-          >
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <p className="text-gray-400 text-sm">
+          <Reveal delay={0.3} className="border-t border-white/10 mt-8 pt-6 pb-16 md:pb-4">
+            <div className="w-full flex flex-col items-center justify-center text-center gap-3 md:flex-row md:justify-between md:text-left md:pr-20">
+              <p className="w-full md:w-auto text-gray-400 text-sm text-center md:text-left">
                 © {currentYear} Octazen Technologies. All rights reserved.
               </p>
-              <div className="flex space-x-6 mt-4 md:mt-0">
+              <div className="w-full md:w-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                 <Link
                   to="/privacy-policy"
                   className="text-gray-400 hover:text-white text-sm transition-colors"
@@ -236,7 +215,7 @@ const Footer: React.FC = () => {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </footer>
