@@ -21,7 +21,7 @@ const PrivacyPolicy: React.FC = () => {
           <p className="text-slate-400 mb-10">Last updated: {year}</p>
         </HeroReveal>
 
-        <div className="glass-card p-6 md:p-10 space-y-8 text-slate-300 leading-relaxed">
+        <div className="glass-card p-6 md:p-10 space-y-8 text-slate-400 leading-relaxed">
           <Reveal delay={0.05 * 0}>
             <section>
               <p>

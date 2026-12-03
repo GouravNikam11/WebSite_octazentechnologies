@@ -34,10 +34,8 @@ const CaseStudies: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.2}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Explore real products we designed and delivered—including a Healthcare System and a
-                Courier System—built as web portals with companion mobile applications for iOS and
-                Android. Each engagement shows how we turn operational challenges into dependable,
-                user-focused digital platforms.
+                Real products we delivered—including Healthcare and Courier systems—as web portals
+                with iOS and Android apps for dependable, user-focused operations.
               </p>
             </HeroReveal>
           </div>
@@ -54,10 +52,9 @@ const CaseStudies: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">
               From Challenge to <span className="text-[#76d3ff]">Live Product</span>
             </h2>
-            <p className="text-lg text-slate-300 leading-relaxed mt-6">
-              Our case studies highlight end-to-end work across discovery, design, engineering,
-              and launch. We focus on outcomes that matter—clearer workflows, stronger visibility,
-              and products that perform for real users on web and mobile.
+            <p className="text-lg text-slate-400 leading-relaxed mt-6">
+              End-to-end work across discovery, design, engineering, and launch—focused on
+              clearer workflows, stronger visibility, and products that perform for real users.
             </p>
           </Reveal>
         </div>
@@ -72,7 +69,6 @@ const CaseStudies: React.FC = () => {
       <CtaBand
         title="Want Results Like These?"
         description="Share your product idea or operational challenge, and we will help you shape a clear path from concept to launch."
-        secondaryText="Whether you need a web portal, mobile apps, or a full digital platform, our team is ready to help."
         buttonText="Start a Conversation"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

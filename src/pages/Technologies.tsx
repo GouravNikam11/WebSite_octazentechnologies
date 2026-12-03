@@ -1,109 +1,98 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Code, Database, Cloud, Smartphone, Shield,
-  Zap, Settings, ArrowRight, CheckCircle
+  Zap, Settings, CheckCircle
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
 const Technologies: React.FC = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
-  }, []);
-
   const techCategories = [
     {
       category: 'Frontend Development',
       icon: Code,
       intro:
-        'Our frontend engineers craft fast, accessible, and visually polished interfaces that users enjoy. We choose component-driven frameworks and strict typing so applications stay consistent, testable, and easy to evolve.',
+        'We craft fast, accessible interfaces with component-driven frameworks and strict typing so apps stay consistent and easy to evolve.',
       technologies: [
-        { name: 'React', logo: '⚛️', description: 'Component-based UI library for building fast, interactive interfaces, and the backbone of our web portals and dashboards.' },
-        { name: 'Vue.js', logo: '💚', description: 'Lightweight progressive framework that is ideal for rapid development of clean, reactive user interfaces.' },
-        { name: 'Angular', logo: '🅰️', description: 'Full-featured platform suited to large enterprise applications that need structure and long-term maintainability.' },
-        { name: 'TypeScript', logo: '📘', description: 'Typed superset of JavaScript that catches errors early and makes large codebases safer to change.' },
-        { name: 'Tailwind CSS', logo: '🎨', description: 'Utility-first CSS framework that speeds up building consistent, responsive, and themeable designs.' },
-        { name: 'Next.js', logo: '⚡', description: 'React framework with server-side rendering and static generation for excellent SEO and load times.' },
+        { name: 'React', logo: '⚛️' },
+        { name: 'Vue.js', logo: '💚' },
+        { name: 'Angular', logo: '🅰️' },
+        { name: 'TypeScript', logo: '📘' },
+        { name: 'Tailwind CSS', logo: '🎨' },
+        { name: 'Next.js', logo: '⚡' },
       ],
     },
     {
       category: 'Backend Development',
       icon: Database,
       intro:
-        'Behind every great experience is a dependable server layer. We build secure APIs and services that handle business logic, integrations, and heavy traffic, selecting the language that best fits each workload.',
+        'We build secure APIs and services for business logic, integrations, and traffic—choosing the language that best fits each workload.',
       technologies: [
-        { name: 'Node.js', logo: '🟢', description: 'Event-driven JavaScript runtime for scalable APIs and real-time features such as live tracking and notifications.' },
-        { name: 'Python', logo: '🐍', description: 'Versatile language for web services, automation, data processing, and AI-driven backends.' },
-        { name: 'Java', logo: '☕', description: 'Mature, enterprise-grade platform for robust, high-performance systems with strict reliability needs.' },
-        { name: 'C#', logo: '🔷', description: 'Powerful language for .NET applications, well suited to enterprise software and Windows ecosystems.' },
-        { name: 'Go', logo: '🐹', description: 'Fast, compiled language that excels at concurrent, cloud-native microservices.' },
-        { name: 'PHP', logo: '🐘', description: 'Proven server-side language for content-rich websites and rapid web application delivery.' },
+        { name: 'Node.js', logo: '🟢' },
+        { name: 'Python', logo: '🐍' },
+        { name: 'Java', logo: '☕' },
+        { name: 'C#', logo: '🔷' },
+        { name: 'Go', logo: '🐹' },
+        { name: 'PHP', logo: '🐘' },
       ],
     },
     {
       category: 'Mobile Development',
       icon: Smartphone,
       intro:
-        'We build mobile apps for iOS and Android that feel native, load quickly, and work reliably in everyday conditions. Depending on your goals, we deliver truly native apps or efficient cross-platform builds from a shared codebase.',
+        'We build iOS and Android apps that feel native and load quickly—native or cross-platform from a shared codebase as your goals require.',
       technologies: [
-        { name: 'React Native', logo: '📱', description: 'Cross-platform framework that shares code between iOS and Android while keeping a native look and feel.' },
-        { name: 'Flutter', logo: '🦋', description: 'Google toolkit for natively compiled apps with expressive, high-performance custom interfaces.' },
-        { name: 'iOS (Swift)', logo: '🍎', description: 'Native iOS development with Swift for the best performance and deep access to Apple platform features.' },
-        { name: 'Android (Kotlin)', logo: '🤖', description: 'Modern native Android development with Kotlin for stable, smooth, and maintainable apps.' },
-        { name: 'Xamarin', logo: '📲', description: 'Microsoft framework for cross-platform apps that reuse C# code and existing .NET investments.' },
-        { name: 'Ionic', logo: '⚡', description: 'Web-technology-based hybrid framework for quickly delivering mobile apps from familiar skills.' },
+        { name: 'React Native', logo: '📱' },
+        { name: 'Flutter', logo: '🦋' },
+        { name: 'iOS (Swift)', logo: '🍎' },
+        { name: 'Android (Kotlin)', logo: '🤖' },
+        { name: 'Xamarin', logo: '📲' },
+        { name: 'Ionic', logo: '⚡' },
       ],
     },
     {
       category: 'Cloud & DevOps',
       icon: Cloud,
       intro:
-        'We design cloud foundations that scale on demand, recover quickly, and keep costs under control. Automated pipelines and infrastructure as code let us ship updates frequently and safely.',
+        'We design cloud foundations that scale on demand, recover quickly, and stay cost-efficient with automated pipelines and infrastructure as code.',
       technologies: [
-        { name: 'AWS', logo: '☁️', description: 'Broad cloud platform for compute, storage, networking, and managed services at any scale.' },
-        { name: 'Azure', logo: '🔵', description: 'Microsoft cloud with strong enterprise identity, hybrid, and .NET integrations.' },
-        { name: 'Google Cloud', logo: '🌐', description: 'Cloud platform known for data analytics, machine learning, and global networking.' },
-        { name: 'Docker', logo: '🐳', description: 'Containerization that packages applications consistently across development, testing, and production.' },
-        { name: 'Kubernetes', logo: '⚓', description: 'Orchestration platform that automates deployment, scaling, and healing of containerized workloads.' },
-        { name: 'Terraform', logo: '🏗️', description: 'Infrastructure-as-code tool for repeatable, version-controlled cloud environments.' },
+        { name: 'AWS', logo: '☁️' },
+        { name: 'Azure', logo: '🔵' },
+        { name: 'Google Cloud', logo: '🌐' },
+        { name: 'Docker', logo: '🐳' },
+        { name: 'Kubernetes', logo: '⚓' },
+        { name: 'Terraform', logo: '🏗️' },
       ],
     },
     {
       category: 'Databases',
       icon: Database,
       intro:
-        'The right data store makes applications faster and more reliable. We match relational, document, cache, and search engines to your access patterns, volumes, and consistency requirements.',
+        'We match relational, document, cache, and search engines to your access patterns, volumes, and consistency needs for faster, more reliable apps.',
       technologies: [
-        { name: 'PostgreSQL', logo: '🐘', description: 'Advanced open-source relational database with strong integrity, extensibility, and performance.' },
-        { name: 'MongoDB', logo: '🍃', description: 'Flexible NoSQL document database for evolving schemas and fast iteration.' },
-        { name: 'MySQL', logo: '🐬', description: 'Widely adopted relational database that is dependable for transactional web applications.' },
-        { name: 'Redis', logo: '🔴', description: 'In-memory store used for caching, sessions, queues, and real-time messaging.' },
-        { name: 'Elasticsearch', logo: '🔍', description: 'Distributed search and analytics engine for fast full-text queries and log insights.' },
-        { name: 'DynamoDB', logo: '⚡', description: 'Fully managed AWS NoSQL service delivering consistent low latency at massive scale.' },
+        { name: 'PostgreSQL', logo: '🐘' },
+        { name: 'MongoDB', logo: '🍃' },
+        { name: 'MySQL', logo: '🐬' },
+        { name: 'Redis', logo: '🔴' },
+        { name: 'Elasticsearch', logo: '🔍' },
+        { name: 'DynamoDB', logo: '⚡' },
       ],
     },
     {
       category: 'AI & Machine Learning',
       icon: Zap,
       intro:
-        'We use proven AI frameworks and modern language models to add intelligence to products, from predictions and recommendations to conversational assistants, always with production readiness in mind.',
+        'We use proven AI frameworks and language models to add predictions, recommendations, and assistants—always with production readiness in mind.',
       technologies: [
-        { name: 'TensorFlow', logo: '🧠', description: 'Open-source framework from Google for building and deploying machine learning models at scale.' },
-        { name: 'PyTorch', logo: '🔥', description: 'Flexible deep learning framework favoured for research and production-grade neural networks.' },
-        { name: 'Scikit-learn', logo: '📊', description: 'Python library of classical machine learning algorithms for classification, regression, and clustering.' },
-        { name: 'OpenAI API', logo: '🤖', description: 'Access to advanced language models for chatbots, summarisation, and intelligent automation.' },
-        { name: 'Hugging Face', logo: '🤗', description: 'Hub of pre-trained NLP and vision models that accelerates custom AI development.' },
-        { name: 'Pandas', logo: '🐼', description: 'Python data analysis library for cleaning, transforming, and exploring datasets.' },
+        { name: 'TensorFlow', logo: '🧠' },
+        { name: 'PyTorch', logo: '🔥' },
+        { name: 'Scikit-learn', logo: '📊' },
+        { name: 'OpenAI API', logo: '🤖' },
+        { name: 'Hugging Face', logo: '🤗' },
+        { name: 'Pandas', logo: '🐼' },
       ],
     },
   ];
@@ -112,25 +101,25 @@ const Technologies: React.FC = () => {
     {
       title: 'Full-Stack Development',
       description:
-        'We deliver complete products from interface to database, keeping design, APIs, and data models aligned. One cohesive team means fewer hand-offs, faster delivery, and a more consistent user experience.',
+        'End-to-end products from UI to database—with design, APIs, and data models aligned for faster delivery.',
       icon: Code,
     },
     {
       title: 'Cloud Architecture',
       description:
-        'We architect resilient, scalable systems on AWS, Azure, and Google Cloud, using serverless and container approaches where they fit. Cost, availability, and security are planned from the very start.',
+        'Scalable systems on AWS, Azure, and Google Cloud—with cost, availability, and security planned upfront.',
       icon: Cloud,
     },
     {
       title: 'DevOps & CI/CD',
       description:
-        'Automated build, test, and deployment pipelines let us release often with confidence. Infrastructure as code and monitoring keep environments reproducible and issues visible before users notice.',
+        'Automated build, test, and deploy pipelines for confident releases—with monitoring that spots issues early.',
       icon: Settings,
     },
     {
       title: 'Security & Compliance',
       description:
-        'Secure coding practices, encryption, access controls, and audit logging are standard in our projects. We align with industry standards so sensitive data, especially in healthcare and finance, stays protected.',
+        'Encryption, access controls, and audit logging keep sensitive healthcare and finance data protected.',
       icon: Shield,
     },
   ];
@@ -138,15 +127,15 @@ const Technologies: React.FC = () => {
   const reasons = [
     {
       title: 'Proven & Reliable',
-      text: 'We rely on battle-tested technologies with strong communities and long track records in production. That means fewer surprises, easier hiring and support, and software you can depend on across industries.',
+      text: 'We rely on battle-tested technologies with strong communities and long production track records—software you can depend on across industries.',
     },
     {
       title: 'Scalable & Future-Proof',
-      text: 'Our architecture choices let your solution grow from a first release to thousands of users without a rewrite. Modular designs and open standards also make it simple to adopt new capabilities as technology evolves.',
+      text: 'Our architecture grows from first release to thousands of users without a rewrite, with modular designs that adopt new capabilities easily.',
     },
     {
       title: 'Performance Optimized',
-      text: 'We prioritise tools and patterns that deliver quick load times, smooth interactions, and efficient resource use. Profiling and load testing are part of our workflow so users enjoy a responsive experience on any device.',
+      text: 'We prioritise quick load times, smooth interactions, and efficient resource use—so users enjoy a responsive experience on any device.',
     },
   ];
 
@@ -186,11 +175,8 @@ const Technologies: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                We leverage cutting-edge technologies and frameworks to build robust, scalable, and
-                innovative solutions for our clients. Our stack is chosen deliberately, balancing
-                proven reliability with modern capability, so every product performs well today and
-                adapts easily tomorrow. From interfaces to infrastructure, each layer is engineered
-                to work together seamlessly.
+                A carefully chosen stack that balances proven reliability with modern capability—so
+                every product performs today and adapts for tomorrow.
               </p>
             </HeroReveal>
           </div>
@@ -207,14 +193,10 @@ const Technologies: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">
               Real Systems on <span className="text-[#76d3ff]">Web, iOS &amp; Android</span>
             </h2>
-            <p className="text-slate-300 text-lg leading-relaxed mt-6">
-              Our technology choices are proven in real deliveries. We have built a Healthcare
-              System and a Courier System, each delivered as a web portal together with mobile
-              applications for both iOS and Android. These projects use modern web frameworks,
-              cross-platform and native-capable mobile stacks, secure APIs, and cloud-ready
-              backends. They taught us how to keep data in sync across platforms, support
-              real-time updates, and protect sensitive information. The case studies below show
-              how that experience comes together.
+            <p className="text-slate-400 text-lg leading-relaxed mt-6">
+              Our technology choices are proven in real deliveries—a Healthcare System and a
+              Courier System, each as a web portal with iOS and Android apps. These projects use
+              modern frameworks, secure APIs, and cloud-ready backends that keep data in sync and protected.
             </p>
           </Reveal>
         </div>
@@ -261,16 +243,11 @@ const Technologies: React.FC = () => {
                         className="relative group"
                       >
                         <div className="h-full bg-white/5 rounded-lg p-4 hover:bg-[#2ab2f2]/10 border border-white/5 transition-colors duration-300 cursor-pointer">
-                          <div className="flex items-start space-x-3">
-                            <span className="text-2xl">{tech.logo}</span>
-                            <div>
-                              <h3 className="font-semibold text-white group-hover:text-[#2ab2f2] transition-colors">
-                                {tech.name}
-                              </h3>
-                              <p className="text-sm text-slate-400 mt-1 leading-relaxed">
-                                {tech.description}
-                              </p>
-                            </div>
+                          <div className="flex flex-col items-center text-center gap-2">
+                            <span className="text-3xl leading-none">{tech.logo}</span>
+                            <h3 className="font-semibold text-white group-hover:text-[#2ab2f2] transition-colors">
+                              {tech.name}
+                            </h3>
                           </div>
                         </div>
                       </motion.div>
@@ -290,10 +267,9 @@ const Technologies: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">
               Our Areas of <span className="text-[#76d3ff]">Expertise</span>
             </h2>
-            <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              We specialise in comprehensive technology solutions that cover every aspect of
-              modern software development and deployment. These core disciplines work together
-              to turn ideas into secure, scalable, production-ready products.
+            <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
+              We specialise in technology solutions across modern software development and
+              deployment—turning ideas into secure, scalable, production-ready products.
             </p>
           </Reveal>
 
@@ -396,7 +372,6 @@ const Technologies: React.FC = () => {
       <CtaBand
         title="Ready to Build with Modern Technology?"
         description="Let's discuss how our technology expertise can help bring your vision to life with cutting-edge solutions."
-        secondaryText="Tell us what you want to build and we will recommend the right stack, team, and roadmap to get you there."
         buttonText="Start Your Project"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

@@ -1,40 +1,27 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Code, Cloud, Brain, Target, Briefcase, Megaphone,
   Settings, Palette, Search,
-  ArrowRight, CheckCircle
+  CheckCircle
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
 const Services: React.FC = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
-  }, []);
-
   const services = [
     {
       icon: Brain,
       title: 'AI & ML Solutions',
       description:
-        'We apply artificial intelligence and machine learning where they create measurable business value—automating repetitive work, improving decisions, and personalising customer experiences. Our team takes ideas from experimentation into production with the integrations, monitoring, and safeguards needed for reliable use. The result is intelligent capability embedded in your products and operations, not isolated demos.',
+        'AI and machine learning that automate work, improve decisions, and personalise experiences in production.',
       features: [
         'Predictive Analytics & Forecasting',
         'Natural Language Processing',
-        'Recommendation Systems',
         'Chatbots & Conversational AI',
         'Generative AI & LLM Integration',
-        'Computer Vision Solutions',
         'Intelligent Process Automation',
         'Model Training, Deployment & Monitoring',
       ],
@@ -44,16 +31,14 @@ const Services: React.FC = () => {
       icon: Cloud,
       title: 'SaaS',
       description:
-        'We design and build SaaS products for web and mobile that scale with your users, subscriptions, and feature roadmap. From multi-tenant architecture to billing-ready workflows and polished interfaces, we help you launch faster and operate with confidence. Whether you are validating an MVP or strengthening a live platform, we focus on reliability, usability, and growth-ready foundations.',
+        'Scalable SaaS products for web and mobile apps—built to launch faster and grow with confidence.',
       features: [
         'Multi-tenant SaaS Architecture',
         'Web Dashboards & Customer Portals',
         'iOS & Android SaaS Applications',
         'Subscription & Role-based Access',
-        'API-first Product Design',
         'Cloud Hosting & Scalability',
         'Admin Panels & Analytics',
-        'Ongoing Product Iteration & Support',
       ],
       delay: 0.1,
     },
@@ -61,16 +46,14 @@ const Services: React.FC = () => {
       icon: Code,
       title: 'Software Development',
       description:
-        'We design and build custom software around the way your business actually works—from customer-facing platforms to internal tools. Every solution is engineered for performance, maintainability, and long-term growth, with clear communication throughout delivery. Our experience includes healthcare and courier systems delivered as web portals with iOS and Android applications.',
+        'Custom web and mobile software engineered around your workflows for long-term growth.',
       features: [
         'Custom Web Application Development',
         'Mobile App Development (iOS & Android)',
         'API Development & Integration',
         'Legacy System Modernization',
-        'Workflow Automation & Dashboards',
         'Scalable Architecture Design',
         'Quality Assurance & Testing',
-        'Maintenance & Continuous Improvement',
       ],
       delay: 0.2,
     },
@@ -78,15 +61,13 @@ const Services: React.FC = () => {
       icon: Target,
       title: 'Lead Generation',
       description:
-        'We help you attract, capture, and convert the right prospects with digital experiences built for clarity and action. From landing pages and lead forms to nurture-ready workflows, we align messaging, design, and tracking so your pipeline becomes more predictable. Our approach connects marketing touchpoints with practical technology so leads do not get lost between channels.',
+        'Attract, capture, and convert prospects with high-converting experiences and clear tracking.',
       features: [
         'High-converting Landing Pages',
         'Lead Capture Forms & CTAs',
         'CRM & Funnel Integration',
         'Campaign Tracking & Attribution',
         'A/B Testing & Conversion Optimization',
-        'Automated Lead Routing',
-        'Lead Magnets & Content Funnels',
         'Performance Reporting Dashboards',
       ],
       delay: 0.3,
@@ -95,15 +76,13 @@ const Services: React.FC = () => {
       icon: Briefcase,
       title: 'Business Consultancy',
       description:
-        'We partner with leadership teams to clarify digital priorities, improve processes, and choose technology that supports real growth. Our consultancy blends business understanding with technical depth, so recommendations are practical, sequenced, and ready to execute. From discovery workshops to roadmap planning, we help you reduce risk and move forward with confidence.',
+        'Clarify digital priorities, improve processes, and choose technology for growth-ready execution.',
       features: [
         'Digital Transformation Roadmaps',
         'Process & Operations Assessment',
         'Technology Stack Advisory',
         'Product Discovery Workshops',
         'MVP Planning & Prioritization',
-        'Vendor & Build-vs-Buy Guidance',
-        'Delivery Process Improvement',
         'KPI Definition & Success Metrics',
       ],
       delay: 0.4,
@@ -112,16 +91,14 @@ const Services: React.FC = () => {
       icon: Megaphone,
       title: 'Digital Marketing',
       description:
-        'We create digital marketing programs that strengthen brand presence and drive meaningful engagement across the channels your audience actually uses. Strategy, creative, and performance tracking work together so campaigns are measurable and continuously improved. Whether you need awareness, lead flow, or stronger digital storytelling, we keep every initiative aligned to business outcomes.',
+        'Campaigns and content strategies that strengthen brand visibility and measurable growth.',
       features: [
         'Brand & Messaging Strategy',
         'Social Media Marketing',
         'Search Engine Optimization (SEO)',
         'Paid Campaigns & Media Support',
-        'Content Creation & Campaign Assets',
         'Email Marketing Journeys',
         'Analytics & Performance Insights',
-        'Landing Page & Funnel Optimization',
       ],
       delay: 0.5,
     },
@@ -132,28 +109,28 @@ const Services: React.FC = () => {
       step: '01',
       title: 'Discovery & Planning',
       description:
-        'We begin with workshops and stakeholder interviews to understand your goals, users, constraints, and success metrics. The outcome is a clear scope, prioritised roadmap, and realistic timeline and budget, so everyone starts aligned.',
+        'Workshops and interviews to understand your goals, users, and success metrics—delivering a clear scope, roadmap, and timeline.',
       icon: Search,
     },
     {
       step: '02',
       title: 'Design & Architecture',
       description:
-        'Our designers and architects translate requirements into wireframes, interactive prototypes, and a technical blueprint. We validate key decisions early, covering user experience, data models, integrations, and security, to avoid costly changes later.',
+        'We turn requirements into wireframes, prototypes, and a technical blueprint, validating UX, data, and security early.',
       icon: Palette,
     },
     {
       step: '03',
       title: 'Development & Testing',
       description:
-        'We build in iterative sprints with regular demos, so you see working software throughout, not just at the end. Automated and manual testing, code reviews, and performance checks keep quality high as features come together.',
+        'Iterative sprints with regular demos, plus testing and code reviews to keep quality high as features come together.',
       icon: Code,
     },
     {
       step: '04',
       title: 'Deployment & Support',
       description:
-        'We handle release planning, production deployment, and user onboarding, then stay on as your partner. Ongoing monitoring, maintenance, and enhancements keep your solution secure, fast, and aligned with your evolving business.',
+        'We handle release, deployment, and onboarding, then provide ongoing monitoring and enhancements as your partner.',
       icon: Settings,
     },
   ];
@@ -185,11 +162,8 @@ const Services: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                We offer end-to-end services that help your business grow, innovate, and succeed in
-                the digital age. From AI &amp; ML solutions and SaaS platforms to software
-                development, lead generation, business consultancy, and digital marketing, Octazen
-                brings strategy and execution together. Every engagement is shaped around clear goals,
-                practical delivery, and long-term value.
+                End-to-end services spanning AI &amp; ML, SaaS, Software Development, Lead
+                Generation, Consultancy &amp; Digital Marketing—strategy and execution in one place.
               </p>
             </HeroReveal>
           </div>
@@ -206,31 +180,12 @@ const Services: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center section-fade-line">
               A Delivery Approach Built on <span className="text-[#76d3ff]">Clarity &amp; Trust</span>
             </h2>
-            <Stagger className="space-y-6 text-slate-300 text-lg leading-relaxed" stagger={0.15}>
-              <StaggerItem>
-                <p>
-                  At Octazen Technologies, we treat every project as a partnership. We begin by
-                  learning your business, your customers, and the outcomes you care about, then we
-                  translate that understanding into a practical technical plan. Our cross-functional
-                  teams of engineers, designers, and quality specialists work in short, transparent
-                  iterations, so you always know what has been built, what is next, and how it
-                  supports your goals.
-                </p>
-              </StaggerItem>
-              <StaggerItem>
-                <p>
-                  Quality, security, and scalability are part of our definition of done, not
-                  afterthoughts. Alongside product engineering, we support growth through lead
-                  generation, consultancy, and digital marketing so technology and commercial
-                  outcomes stay aligned. We have also delivered a Healthcare System with a web
-                  portal and iOS and Android apps, as well as courier and logistics platforms,
-                  proving we can coordinate web, mobile, and cloud into one dependable experience.
-                  Clear communication, honest timelines, and dedicated post-launch support mean
-                  you can focus on growing your business while we keep your technology and
-                  go-to-market moving forward.
-                </p>
-              </StaggerItem>
-            </Stagger>
+            <p className="text-slate-400 text-lg leading-relaxed text-center max-w-3xl mx-auto">
+              We treat every project as a partnership—learning your goals, delivering in clear
+              iterations, and building with quality, security, and scalability from day one. From
+              product engineering to Lead Generation, Consultancy &amp; Digital Marketing, we keep
+              technology and growth aligned with honest timelines and dedicated support.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -256,18 +211,18 @@ const Services: React.FC = () => {
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
                   className="glass-card p-8 h-full"
                 >
-                  <div className="flex items-start space-x-4 mb-6">
-                    <div className="w-16 h-16 rounded-xl icon-chip flex items-center justify-center flex-shrink-0 icon-float glow-pulse">
-                      <service.icon size={40} className="text-[#2ab2f2]" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold text-white mb-2">
+                  <div className="mb-6">
+                    <div className="flex items-center space-x-4 mb-4">
+                      <div className="w-14 h-14 rounded-xl icon-chip flex items-center justify-center flex-shrink-0 icon-float glow-pulse">
+                        <service.icon size={32} className="text-[#2ab2f2]" />
+                      </div>
+                      <h3 className="text-2xl font-bold text-white">
                         {service.title}
                       </h3>
-                      <p className="text-slate-400 leading-relaxed">
-                        {service.description}
-                      </p>
                     </div>
+                    <p className="text-slate-400 leading-relaxed">
+                      {service.description}
+                    </p>
                   </div>
 
                   <div className="space-y-3">
@@ -282,7 +237,7 @@ const Services: React.FC = () => {
                         className="flex items-center space-x-3"
                       >
                         <CheckCircle size={20} className="flex-shrink-0 text-[#2ab2f2]" />
-                        <span className="text-slate-300">{feature}</span>
+                        <span className="text-slate-400">{feature}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -300,11 +255,9 @@ const Services: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">
               Our Development <span className="text-[#76d3ff]">Process</span>
             </h2>
-            <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              We follow a proven, transparent methodology so your project is delivered on time,
-              within budget, and beyond expectations. Each phase has clear deliverables and
-              review points, keeping you informed and in control from kickoff to launch and
-              beyond.
+            <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
+              A transparent methodology with clear deliverables in each phase—so you stay informed
+              from kickoff to launch.
             </p>
           </Reveal>
 
@@ -342,7 +295,6 @@ const Services: React.FC = () => {
       <CtaBand
         title="Ready to Get Started?"
         description="Tell us whether you need AI & ML, SaaS, software development, lead generation, consultancy, or digital marketing—and we will help shape the right plan."
-        secondaryText="Share your goals with our team and we will respond with a clear approach, honest estimates, and the right next steps."
         buttonText="Start Your Project"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

@@ -94,21 +94,21 @@ const Footer: React.FC = () => {
             {/* Company Info */}
             <Reveal className="text-center md:text-left flex flex-col items-center md:items-start">
               <div className="mb-6 flex justify-center md:justify-start w-full">
-                <Logo size="md" className="justify-center md:justify-start mx-auto md:mx-0" />
+                <Logo size="lg" className="justify-center md:justify-start mx-auto md:mx-0" />
               </div>
               <div className="mb-4 flex justify-center md:justify-start w-full">
                 <Tagline />
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed max-w-md md:max-w-none">
-                Empowering businesses with AI &amp; ML, SaaS, software development,
-                lead generation, consultancy, and digital marketing. We transform ideas into digital reality.
+                Empowering businesses with AI &amp; ML, SaaS, Software Development,
+                Lead Generation, Consultancy &amp; Digital Marketing. We transform ideas into digital reality.
               </p>
               <div className="space-y-3 inline-flex flex-col items-center md:items-start">
                 <div className="flex items-center space-x-3 text-gray-300">
                   <Mail size={18} className="shrink-0" />
                   <a 
                     href="mailto:contact@octazentechnologies.com"
-                    className="hover:text-[#2ab2f2] transition-colors duration-200"
+                    className="hover:text-[#2ab2f2] transition-colors duration-200 break-all min-w-0"
                   >
                     contact@octazentechnologies.com
                   </a>

@@ -16,7 +16,7 @@ const Industries: React.FC = () => {
       icon: Heart,
       title: 'Healthcare',
       description:
-        'We build secure, patient-centred technology for clinics and hospitals, covering telemedicine, patient portals, EMR integrations, and operational analytics. We delivered a Healthcare System as a web portal with companion iOS and Android apps, connecting patients, doctors, and administrators in one platform. See our case studies below for how this project came together.',
+        'We build secure, patient-centred technology for clinics and hospitals—telemedicine, portals, EMR integrations, and analytics. Our Healthcare System with iOS and Android apps connects patients, doctors, and administrators in one platform.',
       solutions: [
         'Telemedicine & Appointment Systems',
         'Patient Portals & EMR/EHR Integrations',
@@ -30,7 +30,7 @@ const Industries: React.FC = () => {
       icon: Building2,
       title: 'Real Estate',
       description:
-        'We create digital platforms that help agencies, developers, and property managers market listings and manage portfolios more effectively. Our solutions combine immersive virtual tours with CRM and analytics tools that keep leads organised and decisions data-driven. The result is a smoother experience for buyers, tenants, and your own teams.',
+        'We create digital platforms that help agencies, developers, and property managers market listings and manage portfolios. Virtual tours, CRM, and analytics keep leads organised and decisions data-driven for buyers, tenants, and teams.',
       solutions: ['Property Management Systems', 'Virtual Tour Platforms', 'CRM Solutions', 'Market Analytics'],
       image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop',
     },
@@ -38,7 +38,7 @@ const Industries: React.FC = () => {
       icon: ShoppingCart,
       title: 'E-commerce & Logistics',
       description:
-        'We deliver complete commerce solutions, from branded online stores and secure payments to inventory and order management. Our experience also extends to courier and logistics systems, with dispatch, delivery tracking, and customer notifications across web, iOS, and Android. Together these capabilities help you sell, fulfil, and deliver with confidence.',
+        'We deliver commerce solutions from branded stores and secure payments to inventory and order management. Courier and logistics systems add dispatch, tracking, and notifications across web, iOS, and Android.',
       solutions: ['Online Store Development', 'Payment Gateway Integration', 'Inventory Management', 'Analytics Dashboard'],
       image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop',
     },
@@ -46,7 +46,7 @@ const Industries: React.FC = () => {
       icon: Car,
       title: 'Automotive',
       description:
-        'We support dealerships, fleet operators, and service providers with software that streamlines daily operations and strengthens customer relationships. From inventory and service scheduling to live fleet tracking, our tools give you visibility over vehicles, people, and revenue. Customer portals and mobile access keep every interaction fast and transparent.',
+        'We support dealerships, fleet operators, and service providers with software that streamlines operations and customer relationships. Inventory, scheduling, fleet tracking, and portals keep vehicles, people, and revenue visible.',
       solutions: ['Dealership Management', 'Fleet Tracking Systems', 'Service Scheduling', 'Customer Portals'],
       image: `${process.env.PUBLIC_URL}/automotive.webp`,
     },
@@ -54,7 +54,7 @@ const Industries: React.FC = () => {
       icon: DollarSign,
       title: 'Finance',
       description:
-        'We develop secure, compliant fintech solutions for banks, insurers, and investment firms where trust and accuracy are essential. Our platforms handle everything from customer-facing banking apps to back-office policy and portfolio management. Built-in analytics and strong encryption help you manage risk and serve clients better.',
+        'We develop secure, compliant fintech for banks, insurers, and investment firms where trust and accuracy matter. Platforms span banking apps to portfolio management, with analytics and encryption to manage risk.',
       solutions: ['Banking Applications', 'Insurance Platforms', 'Investment Tools', 'Financial Analytics'],
       image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop',
     },
@@ -62,7 +62,7 @@ const Industries: React.FC = () => {
       icon: Plane,
       title: 'Travel & Hospitality',
       description:
-        'We build technology that makes travel planning and hospitality operations effortless for both guests and staff. Our booking engines, property management systems, and guest service tools improve occupancy and elevate the visitor experience. Travel analytics reveal demand patterns so you can price, promote, and plan smarter.',
+        'We build technology that makes travel planning and hospitality operations effortless for guests and staff. Booking engines, property systems, and analytics improve occupancy and elevate the visitor experience.',
       solutions: ['Hotel Management Systems', 'Booking Platforms', 'Guest Services', 'Travel Analytics'],
       image: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop',
     },
@@ -70,7 +70,7 @@ const Industries: React.FC = () => {
       icon: Factory,
       title: 'Manufacturing',
       description:
-        'We help manufacturers modernise production with automation, connected equipment, and real-time operational insight. Our systems coordinate supply chains, enforce quality standards, and plan production schedules to reduce waste and downtime. IoT integration brings shop-floor data into dashboards your teams can act on instantly.',
+        'We help manufacturers modernise production with automation, connected equipment, and real-time insight. Supply chain, quality, and production planning systems cut waste and downtime with actionable shop-floor data.',
       solutions: ['Supply Chain Management', 'Quality Control Systems', 'Production Planning', 'IoT Integration'],
       image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&h=400&fit=crop',
     },
@@ -78,7 +78,7 @@ const Industries: React.FC = () => {
       icon: Leaf,
       title: 'Agriculture',
       description:
-        'We bring smart farming technology to growers and agribusinesses so they can produce more with fewer resources. Sensor networks, weather monitoring, and crop management platforms provide the data needed for precise irrigation, planting, and harvesting decisions. Our solutions support sustainable, higher-yield operations at any scale.',
+        'We bring smart farming technology to growers and agribusinesses so they produce more with fewer resources. Sensors, weather monitoring, and crop platforms support precise irrigation, planting, and harvesting.',
       solutions: ['Crop Management Systems', 'IoT Sensors', 'Weather Monitoring', 'Precision Agriculture'],
       image: `${process.env.PUBLIC_URL}/agreeculture.jpg`,
     },
@@ -86,7 +86,7 @@ const Industries: React.FC = () => {
       icon: Shield,
       title: 'Government',
       description:
-        'We design digital services that make public institutions more accessible, efficient, and accountable to citizens. Our citizen portals, document management systems, and mobile service apps reduce paperwork and waiting times. Security and data protection are central to every build, helping agencies meet strict regulatory expectations.',
+        'We design digital services that make public institutions more accessible, efficient, and accountable. Citizen portals, document systems, and mobile apps reduce paperwork while meeting strict security expectations.',
       solutions: ['Citizen Portals', 'Document Management', 'Public Service Apps', 'Security Systems'],
       image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop',
     },
@@ -104,19 +104,19 @@ const Industries: React.FC = () => {
       icon: Users,
       title: 'Industry Expertise',
       description:
-        'Our team understands the workflows, terminology, and regulations of the sectors we serve. We invest time in learning how your industry operates, so recommendations are practical and aligned with real-world constraints. This knowledge shortens discovery and prevents costly misunderstandings later.',
+        'Our team understands the workflows, terminology, and regulations of the sectors we serve. We learn how your industry operates so recommendations stay practical and aligned with real-world constraints.',
     },
     {
       icon: TrendingUp,
       title: 'Proven Results',
       description:
-        'We have delivered healthcare, logistics, and business platforms that run across web, iOS, and Android. Every project is measured against clear business outcomes, such as faster operations, better user adoption, and lower costs. Our case studies show how these results translate into lasting value for clients.',
+        'We have delivered healthcare, logistics, and business platforms across web, iOS, and Android. Every project is measured against clear outcomes—faster operations, better adoption, and lasting client value.',
     },
     {
       icon: Shield,
       title: 'Security & Compliance',
       description:
-        'We build with encryption, role-based access, and audit trails from day one, particularly for sensitive healthcare and financial data. Solutions are designed to satisfy industry-specific security standards and regulatory requirements. Regular reviews and updates keep your systems protected as threats and rules evolve.',
+        'We build with encryption, role-based access, and audit trails from day one for healthcare and financial data. Solutions meet security standards, with reviews that keep systems protected as threats evolve.',
     },
   ];
 
@@ -147,11 +147,8 @@ const Industries: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                We have extensive experience across diverse industries, delivering tailored
-                technology solutions that drive growth and innovation. From healthcare and
-                logistics to finance and agriculture, we combine domain understanding with modern
-                engineering to solve the challenges unique to your sector. Our work spans web
-                portals and mobile apps for iOS and Android, built to perform in the real world.
+                Tailored technology solutions across healthcare, logistics, finance, and more—built
+                as web portals and mobile apps that perform in the real world.
               </p>
             </HeroReveal>
           </div>
@@ -252,7 +249,7 @@ const Industries: React.FC = () => {
                     <h4 className="font-semibold text-white text-sm">Key Solutions:</h4>
                     <ul className="space-y-2">
                       {industry.solutions.map((solution, solutionIndex) => (
-                        <li key={solutionIndex} className="text-sm text-slate-300 flex items-center">
+                        <li key={solutionIndex} className="text-sm text-slate-400 flex items-center">
                           <CheckCircle size={16} className="text-[#2ab2f2] mr-2 flex-shrink-0" />
                           {solution}
                         </li>
@@ -274,12 +271,10 @@ const Industries: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">
               Why Choose Octazen for Your <span className="text-[#76d3ff]">Industry?</span>
             </h2>
-            <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              Deep industry knowledge combined with technical expertise ensures solutions that
-              truly understand your business challenges. We also bring experience with courier
-              and logistics systems, so if your business depends on moving people, goods, or
-              information, we can build the tracking, dispatch, and delivery tools you need
-              across web, iOS, and Android.
+            <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
+              Deep industry knowledge and technical expertise ensure solutions that understand
+              your business challenges. For courier and logistics needs, we build tracking,
+              dispatch, and delivery tools across web, iOS, and Android.
             </p>
           </Reveal>
 
@@ -309,7 +304,6 @@ const Industries: React.FC = () => {
       <CtaBand
         title="Ready to Transform Your Industry?"
         description="Let's discuss how our industry-specific solutions can help your business achieve its digital transformation goals."
-        secondaryText="Tell us about your challenges and we will propose a clear, practical path from idea to launch."
         buttonText="Start Your Project"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

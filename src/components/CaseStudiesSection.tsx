@@ -66,7 +66,7 @@ const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
               <div className={`p-7 md:p-9 ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
                 <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">{study.title}</h3>
                 <p className="text-[#2ab2f2] font-medium mb-4">{study.subtitle}</p>
-                <p className="text-slate-300 leading-relaxed mb-5">{study.summary}</p>
+                <p className="text-slate-400 leading-relaxed mb-5">{study.summary}</p>
 
                 <Stagger className="flex flex-wrap gap-2 mb-6" stagger={0.05}>
                   {study.platforms.map((platform) => (
@@ -96,7 +96,7 @@ const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 
                 <Stagger className="space-y-2.5 mb-6" stagger={0.06}>
                   {study.highlights.slice(0, showAllDetails ? study.highlights.length : 4).map((item) => (
-                    <StaggerItem key={item} className="flex items-start gap-2.5 text-slate-300 text-sm md:text-base">
+                    <StaggerItem key={item} className="flex items-start gap-2.5 text-slate-400 text-sm md:text-base">
                       <CheckCircle size={18} className="text-[#2ab2f2] mt-0.5 shrink-0" />
                       <span>{item}</span>
                     </StaggerItem>

@@ -20,13 +20,13 @@ export const caseStudies: CaseStudy[] = [
     category: 'Healthcare · Web Portal + Mobile',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=700&fit=crop',
     summary:
-      'We successfully delivered a complete Healthcare System web portal and companion mobile applications for both iOS and Android, helping providers manage patients, appointments, and clinical operations from one connected platform.',
+      'We delivered a Healthcare System web portal with iOS and Android apps—helping providers manage patients, appointments, and clinical operations from one connected platform.',
     challenge:
-      'The client needed a secure, modern healthcare platform that could replace fragmented paper and spreadsheet workflows. Doctors, reception staff, and patients required different experiences, while administrators needed reliable reporting and role-based access across devices.',
+      'The client needed a secure platform to replace fragmented paper workflows, with distinct experiences for doctors, staff, and patients, plus role-based access and reporting.',
     solution:
-      'Octazen designed and built a responsive web portal for clinic operations along with native-quality iOS and Android apps. The solution covers patient onboarding, appointment scheduling, digital records access, notifications, and operational dashboards—delivered with a clean UX and production-ready architecture.',
+      'Octazen built a responsive clinic web portal and iOS/Android apps covering onboarding, scheduling, records, notifications, and dashboards—with clean UX and production-ready architecture.',
     outcome:
-      'The platform is live as a web portal and mobile applications on both iOS and Android. Care teams can manage day-to-day operations more efficiently, patients get a smoother digital journey, and leadership has clearer visibility into appointment flow and service performance.',
+      'Live as a web portal and mobile apps on iOS and Android. Care teams work more efficiently, patients get a smoother journey, and leadership has clearer service visibility.',
     platforms: ['Web Portal', 'iOS App', 'Android App'],
     highlights: [
       'Patient registration & profile management',
@@ -44,13 +44,13 @@ export const caseStudies: CaseStudy[] = [
     category: 'Logistics · Web Portal + Mobile',
     image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1200&h=700&fit=crop',
     summary:
-      'We successfully delivered a Courier System web portal and mobile applications for iOS and Android, enabling shipment creation, live tracking, rider coordination, and customer updates across the full delivery lifecycle.',
+      'We delivered a Courier System web portal with iOS and Android apps—enabling shipment creation, live tracking, rider coordination, and customer updates across the delivery lifecycle.',
     challenge:
-      'The logistics team struggled with manual dispatching, limited shipment visibility, and delayed customer communication. They needed a unified system for operations staff, delivery partners, and customers that worked reliably on desktop and mobile.',
+      'Manual dispatching, limited shipment visibility, and delayed customer updates left the logistics team needing one reliable system for operations, riders, and customers.',
     solution:
-      'Octazen built a courier web portal for operations and customer service, plus iOS and Android apps for field riders and customers. The system supports order intake, assignment, status tracking, route-oriented workflows, proof of delivery, and real-time updates through a scalable backend.',
+      'Octazen built a courier web portal plus iOS/Android apps for riders and customers—covering intake, assignment, tracking, proof of delivery, and real-time updates.',
     outcome:
-      'The Courier System is successfully live as a web portal with iOS and Android applications. Dispatch is faster, shipment status is more transparent, and customers receive timely delivery updates—improving operational control and service confidence.',
+      'Live as a web portal with iOS and Android apps. Dispatch is faster, status is clearer, and customers get timely updates—improving control and service confidence.',
     platforms: ['Web Portal', 'iOS App', 'Android App'],
     highlights: [
       'Shipment creation and status management',

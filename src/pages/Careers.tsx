@@ -1,48 +1,59 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Mail, Users, Heart, Award, Zap, ArrowRight, Lightbulb, BookOpen, Scale,
-  CheckCircle, MapPin, Briefcase,
+  Users, Heart, Award, Zap, ArrowRight, Lightbulb, BookOpen, Scale,
+  CheckCircle, MapPin, Briefcase, Laptop, GraduationCap,
+  Clock, Activity, PartyPopper, Monitor, Gift,
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
-const Careers: React.FC = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
-  }, []);
+const RupeeIcon: React.FC<{ size?: number; className?: string }> = ({
+  size = 18,
+  className,
+}) => (
+  <span
+    className={className}
+    style={{
+      fontSize: size,
+      lineHeight: 1,
+      fontWeight: 700,
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    }}
+    aria-hidden
+  >
+    ₹
+  </span>
+);
 
+const Careers: React.FC = () => {
   const benefits = [
     {
       icon: Heart,
       title: 'Health & Wellness',
       description:
-        'Your well-being matters to us. We offer comprehensive health insurance and wellness programs so you and your family can feel supported, and so you can bring your best energy to the work you love.',
+        'Health insurance and wellness programs that support you and your family—so you can bring your best energy to work.',
     },
     {
       icon: Award,
       title: 'Professional Growth',
       description:
-        'We provide continuous learning opportunities and clear paths for career development. Take on new technologies, lead meaningful features, and grow your responsibilities as your skills and confidence expand.',
+        'Continuous learning and clear career paths—take on new tech, lead features, and grow as your skills expand.',
     },
     {
       icon: Users,
       title: 'Great Team',
       description:
-        'Work alongside talented, passionate professionals who share knowledge freely, review each other\'s work with care, and celebrate wins together. Collaboration and mutual respect are part of everyday life here.',
+        'Work with talented people who share knowledge freely, review with care, and celebrate wins together.',
     },
     {
       icon: Zap,
       title: 'Flexible Work',
       description:
-        'We offer remote work options and flexible schedules because great work does not depend on a desk. We trust our people to manage their time, communicate clearly, and deliver results.',
+        'Remote options and flexible schedules—we trust you to manage your time, communicate clearly, and deliver.',
     },
   ];
 
@@ -50,30 +61,29 @@ const Careers: React.FC = () => {
     {
       icon: Lightbulb,
       title: 'Innovation First',
-      description:
-        'We encourage creative thinking and innovative solutions to complex problems. Every team member is invited to question assumptions, propose better approaches, and experiment with new ideas, because some of our best solutions have come from unexpected suggestions.',
+      description: 'Question assumptions, propose better approaches, and experiment with new ideas.',
     },
     {
       icon: BookOpen,
       title: 'Continuous Learning',
-      description:
-        'We invest in your growth with training, conferences, and learning opportunities. Technology moves fast, and we want you to stay ahead of it through hands-on projects, knowledge sharing sessions, and the time to explore new tools.',
+      description: 'Training, hands-on projects, and knowledge sharing keep you ahead of the curve.',
     },
     {
       icon: Scale,
       title: 'Work-Life Balance',
-      description:
-        'We believe in maintaining a healthy balance between work and personal life. Sustainable pace, realistic deadlines, and respect for personal time help us do focused, high-quality work without burning out.',
+      description: 'Sustainable pace and respect for personal time—focused work without burnout.',
     },
   ];
 
   const offers = [
-    'Competitive salary and benefits package',
-    'Remote work opportunities',
-    'Professional development budget',
-    'Flexible working hours',
-    'Health and wellness programs',
-    'Team building activities',
+    { icon: RupeeIcon, text: 'Competitive salary and benefits package' },
+    { icon: Laptop, text: 'Remote work opportunities' },
+    { icon: GraduationCap, text: 'Professional development budget' },
+    { icon: Clock, text: 'Flexible working hours' },
+    { icon: Activity, text: 'Health and wellness programs' },
+    { icon: PartyPopper, text: 'Team building activities' },
+    { icon: Monitor, text: 'Modern tools and equipment' },
+    { icon: Gift, text: 'Performance rewards and recognition' },
   ];
 
   const openPositions = [
@@ -83,9 +93,9 @@ const Careers: React.FC = () => {
       location: 'Hybrid · Pune / Kolhapur',
       department: 'Engineering',
       description:
-        'Build high-quality Android/iOS apps using React Native or Flutter. Collaborate with designers and backend engineers to deliver performant, pixel-perfect, and user-centric mobile experiences. Bonus: Experience with CI/CD, Play Store/App Store releases, and REST/GraphQL.',
+        'Build Android/iOS apps with React Native or Flutter. Collaborate with design and backend to ship performant, user-centric experiences. Bonus: CI/CD, store releases, and REST/GraphQL.',
       about:
-        'You will join our engineering team and take ownership of features from planning through release. Expect to work closely with product and design, contribute to architectural decisions, and see your work used by real people on real devices.',
+        'Own features from planning through release—work with product and design, contribute to architecture, and see your work on real devices.',
       responsibilities: [
         'Develop new features and optimize existing mobile apps',
         'Integrate APIs, analytics, and push notifications',
@@ -103,9 +113,9 @@ const Careers: React.FC = () => {
       location: 'On-site/Remote · India',
       department: 'Customer Success',
       description:
-        'Provide first-line support for web and mobile products. Troubleshoot user issues, document bugs, and coordinate with engineering for timely resolutions. Ensure excellent client communication and satisfaction.',
+        'First-line support for web and mobile products—troubleshoot issues, document bugs, and coordinate with engineering for timely resolutions.',
       about:
-        'You will be the friendly, reliable voice our clients turn to when they need help. This role is a great fit if you enjoy solving problems, explaining technical topics clearly, and want a path into QA, engineering, or customer success leadership.',
+        'Be the reliable voice clients turn to. Ideal if you enjoy solving problems, explaining tech clearly, and growing toward QA or engineering.',
       responsibilities: [
         'Handle tickets, triage issues, and maintain knowledge base',
         'Perform basic configuration, testing, and data checks',
@@ -146,10 +156,8 @@ const Careers: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Be part of a team that's passionate about technology and committed to delivering
-                exceptional solutions for our clients. At Octazen you will contribute to AI &amp; ML
-                solutions, SaaS products, software development, and growth initiatives—with real
-                ownership of your work in a supportive, growth-focused environment.
+                Join a team passionate about technology—build AI &amp; ML, SaaS, and software
+                solutions with real ownership in a supportive, growth-focused environment.
               </p>
             </HeroReveal>
           </div>
@@ -165,11 +173,8 @@ const Careers: React.FC = () => {
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Current Openings</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              We're hiring passionate people who love building great products and supporting
-              customers. Each role below includes a clear picture of what you will do day to day
-              and the experience that will help you succeed. If a role sounds like a match,
-              apply directly by email and tell us a little about yourself, and we will get back
-              to you.
+              We're hiring people who love building great products and supporting customers.
+              If a role fits, apply by email—tell us about yourself and we'll get back to you.
             </p>
           </Reveal>
 
@@ -202,14 +207,14 @@ const Careers: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="text-slate-300 mt-5 leading-relaxed">{role.description}</p>
+                <p className="text-slate-400 mt-5 leading-relaxed">{role.description}</p>
                 <p className="text-slate-400 mt-3 leading-relaxed">{role.about}</p>
 
                 <div className="mt-6">
                   <h4 className="font-semibold text-white mb-2">Responsibilities</h4>
                   <ul className="space-y-2">
                     {role.responsibilities.map((r) => (
-                      <li key={r} className="flex items-start gap-2 text-slate-300">
+                      <li key={r} className="flex items-start gap-2 text-slate-400">
                         <CheckCircle size={16} className="text-[#2ab2f2] mt-1 flex-shrink-0" />
                         <span>{r}</span>
                       </li>
@@ -221,7 +226,7 @@ const Careers: React.FC = () => {
                   <h4 className="font-semibold text-white mb-2">Requirements</h4>
                   <ul className="space-y-2">
                     {role.requirements.map((r) => (
-                      <li key={r} className="flex items-start gap-2 text-slate-300">
+                      <li key={r} className="flex items-start gap-2 text-slate-400">
                         <CheckCircle size={16} className="text-[#2ab2f2] mt-1 flex-shrink-0" />
                         <span>{r}</span>
                       </li>
@@ -256,9 +261,8 @@ const Careers: React.FC = () => {
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Why Work With Us?</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              We offer a supportive environment where you can grow your skills, work on exciting
-              projects, and make a real impact. As a growing company, every person here has a
-              voice, and your ideas can shape the products we build and the way we work.
+              A supportive place to grow your skills, work on exciting projects, and make a
+              real impact—where your ideas help shape what we build.
             </p>
           </Reveal>
 
@@ -285,8 +289,8 @@ const Careers: React.FC = () => {
       {/* Culture Section */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <Reveal direction="left">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            <Reveal direction="left" className="h-full">
               <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">
                 Our Culture
               </p>
@@ -294,10 +298,7 @@ const Careers: React.FC = () => {
                 How We Work Together
               </h2>
               <p className="text-lg text-slate-400 leading-relaxed mb-8">
-                Culture is more than perks. It is how we make decisions, support one another, and
-                treat our clients. We aim to build a place where curious, kind, and capable
-                people can do the best work of their careers without losing sight of life
-                outside the office.
+                How we decide, support each other, and treat clients—so curious people do their best work.
               </p>
               <Stagger className="space-y-5" delay={0.1}>
                 {culture.map((item) => (
@@ -311,7 +312,7 @@ const Careers: React.FC = () => {
                         <item.icon size={24} className="text-[#2ab2f2]" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
+                        <h3 className="text-lg font-semibold text-white mb-1">{item.title}</h3>
                         <p className="text-slate-400 leading-relaxed">{item.description}</p>
                       </div>
                     </motion.div>
@@ -320,23 +321,24 @@ const Careers: React.FC = () => {
               </Stagger>
             </Reveal>
 
-            <Reveal direction="right" delay={0.2} className="relative">
+            <Reveal direction="right" delay={0.2} className="relative h-full">
               <div
-                className="rounded-2xl p-8 md:p-10 text-white border border-white/10 shadow-[0_0_40px_rgba(42,178,242,0.2)]"
+                className="rounded-2xl p-8 md:p-10 text-white border border-white/10 shadow-[0_0_40px_rgba(42,178,242,0.2)] h-full flex flex-col"
                 style={{
                   background: 'linear-gradient(135deg, #2ab2f2 0%, #246a9b 50%, #1f4e79 100%)',
                 }}
               >
                 <h3 className="text-2xl font-bold mb-3">What We Offer</h3>
                 <p className="text-white/90 leading-relaxed mb-6">
-                  We want you to feel valued, supported, and excited to grow with us. Here is
-                  what you can expect when you join the Octazen team.
+                  Feel valued, supported, and excited to grow—here's what to expect when you join.
                 </p>
-                <Stagger className="space-y-4" delay={0.3} stagger={0.07}>
+                <Stagger className="space-y-4 flex-1" delay={0.3} stagger={0.07}>
                   {offers.map((offer) => (
-                    <StaggerItem key={offer} className="flex items-center space-x-3">
-                      <div className="w-3 h-3 bg-white rounded-full flex-shrink-0" />
-                      <span>{offer}</span>
+                    <StaggerItem key={offer.text} className="flex items-center space-x-3">
+                      <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center flex-shrink-0">
+                        <offer.icon size={18} className="text-white" />
+                      </div>
+                      <span>{offer.text}</span>
                     </StaggerItem>
                   ))}
                 </Stagger>
@@ -348,8 +350,7 @@ const Careers: React.FC = () => {
 
       <CtaBand
         title="Don't See the Right Position?"
-        description="We're always looking for talented individuals to join our team. Send us your resume and let's discuss how you can contribute to our success."
-        secondaryText="Share a short introduction, the kind of work you enjoy most, and any projects or links that show what you can do. We read every message, and we will reach out when a role that fits your skills and interests opens up."
+        description="We're always looking for talented people. Send your resume and let's discuss how you can contribute."
         buttonText="Send Your Resume"
         buttonHref="mailto:careers@octazentechnologies.com?subject=Resume Submission"
         buttonIcon="mail"

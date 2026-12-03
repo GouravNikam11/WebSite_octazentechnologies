@@ -1,50 +1,39 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 import {
-  Target, Eye, Heart, Users, Award, Zap, ArrowRight, CheckCircle,
+  Target, Eye, Heart, Users, Award, Zap, CheckCircle,
   ShieldCheck, Rocket, Layers, MessageSquare,
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 
 const About: React.FC = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
-  }, []);
-
   const values = [
     {
       icon: Heart,
       title: 'Passion',
       description:
-        'We genuinely love what we build. Passion for technology is what drives us to go beyond the brief, sweat the small details, and see every product through from the first idea to a polished, reliable launch. When a client wins, we feel it too.',
+        'We love what we build. Passion for technology drives us to deliver polished, reliable products from idea to launch.',
     },
     {
       icon: Users,
       title: 'Collaboration',
       description:
-        'Great software is never built in isolation. We work shoulder to shoulder with our clients, share progress openly, and treat feedback as a gift. Strong partnerships, built on trust and clear communication, are the foundation of every project we deliver.',
+        'We work closely with clients, share progress openly, and build strong partnerships on trust and clear communication.',
     },
     {
       icon: Award,
       title: 'Excellence',
       description:
-        'From clean, well-tested code to responsive client service, we hold ourselves to a high standard. Excellence for us means dependable quality, thoughtful engineering decisions, and products that stay maintainable long after the first release.',
+        'We hold a high standard in code quality and service, delivering dependable products that stay maintainable over time.',
     },
     {
       icon: Zap,
       title: 'Innovation',
       description:
-        'We continuously explore new technologies, frameworks, and creative approaches, then apply them where they genuinely add value. Innovation is not about chasing trends. It is about solving real business problems in smarter, more efficient ways.',
+        'We explore new technologies and apply them where they add real value—solving business problems in smarter ways.',
     },
   ];
 
@@ -53,25 +42,25 @@ const About: React.FC = () => {
       year: 'May 2025',
       title: 'Humble Beginnings',
       description:
-        'Octazen Technologies was founded with a clear mission: make modern technology accessible and beneficial for businesses of all sizes. Starting with focused engagements and a dedicated engineering team, we concentrated on earning trust through honest communication and dependable delivery.',
+        'Octazen was founded to make technology accessible for businesses, earning trust through honest communication and dependable delivery.',
     },
     {
       year: 'Oct 2025',
       title: 'Growing Partnerships',
       description:
-        'We expanded our team and capabilities, delivering end-to-end mobile and web solutions for clients across industries. Long-term relationships began to form as clients returned to us for new features, new products, and ongoing support.',
+        'We expanded our team and delivered end-to-end mobile and web solutions, building long-term client relationships through ongoing support.',
     },
     {
       year: 'March 2026',
       title: 'Scaling Delivery',
       description:
-        'We introduced robust processes, QA automation, and DevOps practices so we could ship faster while maintaining quality and reliability at scale. Clear release pipelines and measurable quality gates became part of how every project is run.',
+        'We introduced QA automation and DevOps practices to ship faster with quality, using clear release pipelines and measurable quality gates.',
     },
     {
       year: 'July 2026',
       title: 'Forward Together',
       description:
-        'We continue to innovate with AI-powered experiences, cloud-native platforms, and human-centered design to deliver measurable impact. Our focus remains the same: building secure, scalable products that help our clients grow with confidence.',
+        'We continue innovating with AI, cloud-native platforms, and human-centered design to build secure, scalable products clients can trust.',
     },
   ];
 
@@ -131,11 +120,8 @@ const About: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.2}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                We are a team of passionate technologists dedicated to transforming businesses
-                through innovative digital solutions. Founded by seasoned industry professionals,
-                Octazen Technologies blends engineering depth with a genuine understanding of
-                business goals, so the software we build is not only technically sound but also
-                useful, intuitive, and ready to grow with you.
+                We are passionate technologists transforming businesses through innovative digital
+                solutions—blending engineering depth with real business understanding.
               </p>
             </HeroReveal>
           </div>
@@ -154,8 +140,7 @@ const About: React.FC = () => {
             </h2>
             <p className="text-lg text-slate-400 leading-relaxed mt-6">
               Everything we do at Octazen starts with a simple question: how can technology make
-              this business stronger? Our mission and vision describe where we are headed and the
-              principles we follow to get there, one project and one partnership at a time.
+              this business stronger? Our mission and vision guide every project and partnership.
             </p>
           </Reveal>
 
@@ -175,22 +160,10 @@ const About: React.FC = () => {
                 </div>
                 <h2 className="text-3xl font-bold text-white">Our Mission</h2>
               </div>
-              <p className="text-lg text-slate-300 leading-relaxed mb-5">
-                To empower businesses with cutting-edge technology solutions that drive growth,
-                efficiency, and innovation. We believe that every organization deserves access
-                to world-class digital tools that can transform their operations and customer
-                experiences.
-              </p>
-              <p className="text-lg text-slate-400 leading-relaxed mb-5">
-                Through our expertise in AI &amp; ML solutions, SaaS platforms, software
-                development, lead generation, business consultancy, and digital marketing, we help
-                companies navigate the complexities of the modern digital landscape and emerge
-                stronger, more competitive, and future-ready.
-              </p>
               <p className="text-lg text-slate-400 leading-relaxed">
-                In practice, that means listening first, understanding the real challenge behind
-                each request, and then designing practical, user-focused solutions that deliver
-                measurable results rather than just features.
+                To empower businesses with technology that drives growth, efficiency, and
+                innovation—listening first, then delivering practical, user-focused solutions
+                with measurable results.
               </p>
             </motion.div>
 
@@ -209,19 +182,10 @@ const About: React.FC = () => {
                 </div>
                 <h2 className="text-3xl font-bold text-white">Our Vision</h2>
               </div>
-              <p className="text-lg text-slate-300 leading-relaxed mb-5">
-                To be the leading technology partner for businesses worldwide, known for our
-                innovative solutions, exceptional service, and unwavering commitment to client
-                success.
-              </p>
-              <p className="text-lg text-slate-400 leading-relaxed mb-5">
-                We envision a future where technology seamlessly enhances human potential, where
-                businesses operate with unprecedented efficiency, and where digital transformation
-                creates opportunities for growth and prosperity for all.
-              </p>
               <p className="text-lg text-slate-400 leading-relaxed">
-                Reaching that future takes patience and consistency. We invest in our people, keep
-                learning, and measure ourselves by the long-term success of the clients we serve.
+                To be the leading technology partner for businesses worldwide—known for
+                innovative solutions, exceptional service, and a lasting commitment to
+                client success.
               </p>
             </motion.div>
           </div>
@@ -237,9 +201,8 @@ const About: React.FC = () => {
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Our Core Values</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              These fundamental principles guide everything we do and shape our relationships with
-              clients, partners, and each other. They influence how we plan, how we build, how we
-              communicate when things get difficult, and how we celebrate when we get it right.
+              These principles guide how we plan, build, and work with clients, partners, and
+              each other—especially when it matters most.
             </p>
           </Reveal>
 
@@ -272,13 +235,12 @@ const About: React.FC = () => {
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Our Story</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              Octazen grew from a simple belief: businesses of every size deserve reliable,
-              modern technology. Here are the milestones that shaped how we work today, from our
-              first projects to the AI-ready, cloud-native solutions we build now.
+              Octazen grew from a simple belief: every business deserves reliable, modern
+              technology. Here are the milestones that shaped how we work today.
             </p>
           </Reveal>
 
-          <div className="max-w-6xl mx-auto relative overflow-x-hidden">
+          <div className="max-w-6xl mx-auto relative overflow-x-clip">
             {/* Single big logo icon on the left */}
             <img
               src="./timeline.png"
@@ -286,15 +248,15 @@ const About: React.FC = () => {
               className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-[220px] lg:w-[300px] h-[220px] lg:h-[300px] object-contain opacity-80 pointer-events-none max-w-[40vw]"
             />
             {/* Vertical line */}
-            <div className="absolute left-10 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-white/20" />
+            <div className="absolute left-8 md:left-1/2 md:-translate-x-1/2 top-0 bottom-0 w-px bg-white/20" />
 
-            <div className="space-y-10">
+            <div className="space-y-10 overflow-visible">
               {timeline.map((item, index) => (
                 <Reveal
                   key={item.year}
                   direction="up"
                   delay={index * 0.06}
-                  className="relative flex md:grid md:grid-cols-2 md:gap-12"
+                  className="relative flex md:grid md:grid-cols-2 md:gap-12 overflow-visible"
                 >
                   <div className="hidden md:flex md:justify-end">
                     <div className="text-right">
@@ -302,15 +264,15 @@ const About: React.FC = () => {
                       <div className="text-white text-xl font-bold">{item.title}</div>
                     </div>
                   </div>
-                  <div className="absolute left-10 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#0a1224] ring-4 ring-[#2ab2f2] flex items-center justify-center glow-pulse">
+                  <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-[#0a1224] ring-4 ring-[#2ab2f2] flex items-center justify-center glow-pulse z-10">
                     <div className="w-2 h-2 rounded-full bg-[#2ab2f2]" />
                   </div>
-                  <div className="ml-16 md:ml-0">
+                  <div className="pl-16 md:pl-0">
                     <div className="md:hidden mb-2">
                       <span className="text-[#2ab2f2] font-semibold mr-2">{item.year}</span>
                       <span className="text-white font-bold">{item.title}</span>
                     </div>
-                    <p className="text-slate-300 leading-relaxed glass-card p-5">
+                    <p className="text-slate-400 leading-relaxed glass-card p-5">
                       {item.description}
                     </p>
                   </div>
@@ -329,16 +291,10 @@ const About: React.FC = () => {
               Our Advantage
             </p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Why Choose Us</h2>
-            <p className="text-lg text-slate-300 leading-8 mt-6">
-              Octazen Technologies stands out as a partner-driven technology company, not just a
-              service provider. We combine technical precision, creative vision, and operational
-              excellence to craft digital solutions that deliver sustainable growth.
-            </p>
-            <p className="text-lg text-slate-400 leading-8 mt-4">
-              Whether you are launching a SaaS product, applying AI to your operations, building
-              custom software, or strengthening lead generation and digital marketing, we bring
-              the same careful planning, transparent communication, and hands-on commitment to
-              every engagement.
+            <p className="text-lg text-slate-400 leading-relaxed mt-6">
+              Octazen is a partner-driven technology company combining technical precision,
+              creative vision, and operational excellence—bringing careful planning and hands-on
+              commitment to every engagement.
             </p>
             <h3 className="mt-8 font-semibold text-white text-xl">
               Key Reasons to Partner with Us
@@ -377,8 +333,7 @@ const About: React.FC = () => {
 
       <CtaBand
         title="Ready to Build Something Great Together?"
-        description="Tell us about your idea, your challenge, or your growth plans. We will listen carefully, share honest advice, and show you how the right technology can move your business forward."
-        secondaryText="Whether you need a discovery call or a full project proposal, our team is ready to help."
+        description="Share your idea or challenge with us—we'll listen carefully and help you move forward with the right technology."
         buttonText="Contact Us Today"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

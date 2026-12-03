@@ -19,7 +19,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="App min-h-screen max-w-[100vw] overflow-x-hidden bg-[#050816] text-slate-200">
+      <div className="App min-h-screen max-w-[100vw] bg-[#050816] text-slate-200">
         <Navbar />
         <main className="bg-[#050816] min-h-screen">
           <Routes>

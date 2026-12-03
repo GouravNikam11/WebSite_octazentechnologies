@@ -83,26 +83,28 @@ const Navbar: React.FC = () => {
           </button>
         </div>
 
-        {/* Mobile Navigation */}
+      </div>
+
+        {/* Mobile Navigation — full-bleed (outside container padding) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-[#0a1224]/95 backdrop-blur-xl border-t border-white/10"
+              className="md:hidden w-full bg-[#0a1224]/95 backdrop-blur-xl border-t border-white/10"
             >
-              <div className="py-4 space-y-2">
+              <div className="py-3 space-y-1 px-4">
                 {navItems.map((item, index) => (
                   <motion.div
                     key={item.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.05 }}
                   >
                     <Link
                       to={item.path}
-                      className={`block px-3 py-2 rounded-lg transition-colors ${
+                      className={`block px-3 py-2.5 rounded-lg transition-colors ${
                         location.pathname === item.path
                           ? 'bg-[#2ab2f2]/15 text-[#2ab2f2] font-extrabold'
                           : 'text-slate-300 hover:bg-white/5 hover:text-[#2ab2f2]'
@@ -116,7 +118,6 @@ const Navbar: React.FC = () => {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
     </motion.nav>
   );
 };

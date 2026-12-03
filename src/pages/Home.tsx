@@ -7,8 +7,6 @@ import {
   TrendingUp, Heart, Building2, ShoppingCart, Car, GraduationCap,
   Factory, Leaf, Brain, Layers, Server, Target, Briefcase, Megaphone
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
@@ -22,10 +20,6 @@ const Home: React.FC = () => {
   const [subIdx, setSubIdx] = useState(0);
   const [typedSubText, setTypedSubText] = useState('');
   const [subDeleting, setSubDeleting] = useState(false);
-
-  useEffect(() => {
-    AOS.init({ duration: 900, once: true, offset: 80 });
-  }, []);
 
   useEffect(() => {
     const current = subMessages[subIdx];
@@ -229,18 +223,21 @@ const Home: React.FC = () => {
                 Building digital products that help businesses{' '}
                 <span className="text-[#76d3ff]">move faster</span>
               </h2>
-              <p className="text-base md:text-lg text-slate-300 leading-8">
+              <p className="text-base md:text-lg text-slate-400 leading-8">
                 <span className="font-semibold text-[#2ab2f2]">Octazen Technologies</span> is a fast-growing and forward-thinking IT startup specializing in AI &amp; ML solutions, SaaS platforms, software development, lead generation, business consultancy, and digital marketing. Founded in 2024 by seasoned industry professionals, our mission is to <span className="font-semibold text-[#2ab2f2]">create innovative, scalable, and user-focused digital solutions</span> that help businesses thrive in the digital era.
               </p>
-              <p className="text-base md:text-lg text-slate-300 leading-8 mt-4">
+              <p className="text-base md:text-lg text-slate-400 leading-8 mt-4">
                 We believe in designing solutions that bridge the gap between technology and human experience. Our core philosophy revolves around <span className="font-semibold text-[#2ab2f2]">understanding business challenges, identifying opportunities, and developing impactful digital products</span> that deliver measurable success.
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.08} className="text-center mb-8">
-            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-2">Impact Snapshot</p>
-            <h3 className="text-xl md:text-2xl font-bold text-white section-fade-line">Results that speak for us</h3>
+            <p className="text-[#2ab2f2] text-sm font-semibold tracking-[0.2em] uppercase mb-3">Impact Snapshot</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white section-fade-line">Results that speak for us</h2>
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto mt-6">
+              A snapshot of the outcomes and trust we build with every engagement.
+            </p>
           </Reveal>
 
           <Stagger className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5" stagger={0.1}>
@@ -437,7 +434,6 @@ const Home: React.FC = () => {
       <CtaBand
         title="Ready to Start Your Project?"
         description="Let's discuss how we can help transform your business with innovative technology solutions."
-        secondaryText="Share your goals, timeline, and current challenges—we'll respond with clear next steps and a practical approach."
         buttonText="Contact Us Today"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

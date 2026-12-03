@@ -1,10 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, MessageSquare, Search, FileText,
 } from 'lucide-react';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 import Tagline from '../components/Tagline';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
@@ -16,14 +14,6 @@ const Contact: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 100,
-    });
-  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -83,21 +73,21 @@ const Contact: React.FC = () => {
       step: '01',
       title: 'We Review Your Message',
       description:
-        'Our team reads your message carefully and routes it to the right person, so your question or project idea gets a knowledgeable response instead of a generic reply.',
+        'We read your message carefully and route it to the right person—so you get a knowledgeable response, not a generic reply.',
     },
     {
       icon: Search,
       step: '02',
       title: 'We Reach Out',
       description:
-        'We get back to you to understand your goals, users, timeline, and constraints. This conversation is relaxed and free of jargon, and it helps us ask the right questions early.',
+        'We follow up to understand your goals, users, timeline, and constraints—a clear, jargon-free conversation that asks the right questions early.',
     },
     {
       icon: FileText,
       step: '03',
       title: 'We Propose a Plan',
       description:
-        'Based on what we learn, we share a clear recommended approach covering scope, technology, milestones, and estimated timelines, so you can decide with confidence.',
+        'We share a clear approach covering scope, technology, milestones, and timelines—so you can decide with confidence.',
     },
   ];
 
@@ -105,32 +95,32 @@ const Contact: React.FC = () => {
     {
       question: 'What services do you offer?',
       answer:
-        'We provide AI & ML solutions, SaaS platforms for web and mobile, software development, lead generation, business consultancy, and digital marketing. Engagements can focus on one capability or combine several, depending on your goals and timeline.',
+        'We offer AI & ML, SaaS, software development, lead generation, business consultancy, and digital marketing—alone or combined to fit your goals.',
     },
     {
       question: 'How quickly can you start a project?',
       answer:
-        'We typically begin projects within 1-2 weeks of contract signing. The exact timeline depends on project complexity and current capacity. Before kickoff we use that time to confirm scope, gather requirements, and set up the right team and tools, so development starts on solid ground. If you have an urgent deadline, tell us early and we will do our best to accommodate it.',
+        'We start within 1–2 weeks of signing. Before kickoff we confirm scope, gather requirements, and set up the team—tell us if you have an urgent deadline.',
     },
     {
       question: 'What is your typical project timeline?',
       answer:
-        'Project timelines vary based on scope and complexity. Small projects may take 4-8 weeks, while larger projects can take 3-6 months. We usually work in short iterations with regular demos, so you see real progress along the way and can adjust priorities as you learn. After a discovery conversation we provide a more precise estimate for your specific project.',
+        'Small projects take 4–8 weeks; larger ones 3–6 months. We work in short iterations with demos, then refine the estimate after discovery.',
     },
     {
       question: 'Do you provide ongoing support?',
       answer:
-        'Yes, we offer various support and maintenance packages to ensure your solution continues to perform optimally after launch. Support can include bug fixes, performance monitoring, security updates, and new feature development. We will help you choose a level of support that fits your product, your users, and your budget.',
+        'Yes—support packages cover bug fixes, monitoring, security updates, and new features. We’ll help you choose a level that fits your product.',
     },
     {
       question: 'What industries do you specialize in?',
       answer:
-        'We have experience across multiple industries including healthcare, finance, e-commerce, education, and more. We adapt our approach to your specific needs by learning your domain, your users, and any regulatory or compliance requirements. If your industry is not listed, get in touch. Strong engineering and a willingness to learn carry across sectors.',
+        'We work across healthcare, finance, e-commerce, and education—adapting to your domain, users, and compliance needs. Not listed? Get in touch.',
     },
     {
       question: 'How do we get started with Octazen?',
       answer:
-        'Simply reach out through the contact form, email, phone, or WhatsApp with a short note about your goals. We will schedule a discovery conversation, understand your requirements, and share a clear recommended approach with scope, timeline, and next steps—so you can decide with confidence before any commitment.',
+        'Reach out via the form, email, phone, or WhatsApp. We’ll schedule a discovery call and share a clear approach with scope and timeline.',
     },
   ];
 
@@ -161,10 +151,8 @@ const Contact: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Ready to start a project in AI &amp; ML, SaaS, software development, lead
-                generation, consultancy, or digital marketing? We'd love to hear from you. Whether
-                you have a fully formed idea or a challenge you are still defining, our team is
-                happy to listen and share honest, practical advice.
+                Ready to start a project? Share your idea or challenge—we’ll listen carefully and
+                offer honest, practical advice.
               </p>
             </HeroReveal>
           </div>
@@ -182,10 +170,8 @@ const Contact: React.FC = () => {
               </p>
               <h2 className="text-3xl font-bold text-white mb-4">Send Us a Message</h2>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Fill in the form below and tell us a little about what you have in mind. The more
-                context you share, such as your goals, target users, preferred timeline, or any
-                existing systems, the better we can prepare for our first conversation. There is
-                no obligation, and every message receives a personal reply.
+                Tell us a little about your goals, timeline, or existing systems—every message
+                gets a personal reply, with no obligation.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-6 glass-card p-6 md:p-8">
@@ -289,9 +275,8 @@ const Contact: React.FC = () => {
               </p>
               <h2 className="text-3xl font-bold text-white mb-4">Contact Information</h2>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Prefer to reach out the traditional way? Use any of the channels below. We
-                aim to respond promptly, and we are always glad to jump on a call to talk through
-                your needs in more detail.
+                Prefer a direct channel? Reach us below—we respond promptly and are glad to jump
+                on a call to talk through your needs.
               </p>
 
               <Stagger className="space-y-6" delay={0.2}>
@@ -306,9 +291,9 @@ const Contact: React.FC = () => {
                       <div className="w-12 h-12 rounded-xl icon-chip flex items-center justify-center flex-shrink-0 icon-float">
                         <info.icon size={24} className="text-[#2ab2f2]" />
                       </div>
-                      <div>
+                      <div className="min-w-0 flex-1 overflow-hidden">
                         <h3 className="text-lg font-semibold text-white mb-1">{info.title}</h3>
-                        <p className="text-[#76d3ff] font-medium mb-2 group-hover:text-[#2ab2f2] transition-colors">
+                        <p className="text-[#76d3ff] font-medium mb-2 group-hover:text-[#2ab2f2] transition-colors break-all sm:break-normal">
                           {info.value}
                         </p>
                         <p className="text-slate-400 text-sm leading-relaxed">{info.description}</p>

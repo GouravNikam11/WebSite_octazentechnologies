@@ -118,7 +118,7 @@ const CtaBand: React.FC<CtaBandProps> = ({
             {title}
           </motion.h2>
           <motion.p
-            className="text-lg md:text-xl text-slate-300 mb-4 leading-relaxed"
+            className="text-base text-slate-400 mb-4 leading-relaxed"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.12 }}
