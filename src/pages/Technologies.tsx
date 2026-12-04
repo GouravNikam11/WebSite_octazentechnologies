@@ -5,7 +5,6 @@ import {
   Zap, Settings, CheckCircle
 } from 'lucide-react';
 import Tagline from '../components/Tagline';
-import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
@@ -17,40 +16,40 @@ const Technologies: React.FC = () => {
       intro:
         'We craft fast, accessible interfaces with component-driven frameworks and strict typing so apps stay consistent and easy to evolve.',
       technologies: [
-        { name: 'React', logo: '⚛️' },
-        { name: 'Vue.js', logo: '💚' },
-        { name: 'Angular', logo: '🅰️' },
-        { name: 'TypeScript', logo: '📘' },
-        { name: 'Tailwind CSS', logo: '🎨' },
-        { name: 'Next.js', logo: '⚡' },
+        { name: 'React', logo: './react.jpg' },
+        { name: 'Vue.js', logo: './vue%20js.jpg' },
+        { name: 'Angular', logo: './angular.jpg' },
+        { name: 'TypeScript', logo: './typescript.jpg' },
+        { name: 'Tailwind CSS', logo: './tailwind_css.jpg' },
+        { name: 'Next.js', logo: './nextjs.jpg' },
       ],
     },
     {
       category: 'Backend Development',
       icon: Database,
       intro:
-        'We build secure APIs and services for business logic, integrations, and traffic—choosing the language that best fits each workload.',
+        'We build secure APIs and services for business logic, integrations, and traffic-choosing the language that best fits each workload.',
       technologies: [
-        { name: 'Node.js', logo: '🟢' },
-        { name: 'Python', logo: '🐍' },
-        { name: 'Java', logo: '☕' },
-        { name: 'C#', logo: '🔷' },
-        { name: 'Go', logo: '🐹' },
-        { name: 'PHP', logo: '🐘' },
+        { name: 'Node.js', logo: './nodejs.jpg' },
+        { name: 'Python', logo: './python.jpg' },
+        { name: 'Java', logo: './java.jpg' },
+        { name: 'C#', logo: './c%23.png' },
+        { name: 'Go', logo: './go.jpg' },
+        { name: 'PHP', logo: './Php.jpg' },
       ],
     },
     {
       category: 'Mobile Development',
       icon: Smartphone,
       intro:
-        'We build iOS and Android apps that feel native and load quickly—native or cross-platform from a shared codebase as your goals require.',
+        'We build iOS and Android apps that feel native and load quickly-native or cross-platform from a shared codebase as your goals require.',
       technologies: [
-        { name: 'React Native', logo: '📱' },
-        { name: 'Flutter', logo: '🦋' },
-        { name: 'iOS (Swift)', logo: '🍎' },
-        { name: 'Android (Kotlin)', logo: '🤖' },
-        { name: 'Xamarin', logo: '📲' },
-        { name: 'Ionic', logo: '⚡' },
+        { name: 'React Native', logo: './react%20native.jpg' },
+        { name: 'Flutter', logo: './flutter.jpg' },
+        { name: 'iOS (Swift)', logo: './swift.jpg' },
+        { name: 'Android (Kotlin)', logo: './kotline.png' },
+        { name: 'Xamarin', logo: './xamrin.jpg' },
+        { name: 'Ionic', logo: './ionic.jpg' },
       ],
     },
     {
@@ -59,12 +58,12 @@ const Technologies: React.FC = () => {
       intro:
         'We design cloud foundations that scale on demand, recover quickly, and stay cost-efficient with automated pipelines and infrastructure as code.',
       technologies: [
-        { name: 'AWS', logo: '☁️' },
-        { name: 'Azure', logo: '🔵' },
-        { name: 'Google Cloud', logo: '🌐' },
-        { name: 'Docker', logo: '🐳' },
-        { name: 'Kubernetes', logo: '⚓' },
-        { name: 'Terraform', logo: '🏗️' },
+        { name: 'AWS', logo: './aws.jpg' },
+        { name: 'Azure', logo: './azure.png' },
+        { name: 'Google Cloud', logo: './google-cloud.jpg' },
+        { name: 'Docker', logo: './docker.png' },
+        { name: 'Kubernetes', logo: './kubernet.png' },
+        { name: 'Terraform', logo: './teraform.jpg' },
       ],
     },
     {
@@ -73,26 +72,26 @@ const Technologies: React.FC = () => {
       intro:
         'We match relational, document, cache, and search engines to your access patterns, volumes, and consistency needs for faster, more reliable apps.',
       technologies: [
-        { name: 'PostgreSQL', logo: '🐘' },
-        { name: 'MongoDB', logo: '🍃' },
-        { name: 'MySQL', logo: '🐬' },
-        { name: 'Redis', logo: '🔴' },
-        { name: 'Elasticsearch', logo: '🔍' },
-        { name: 'DynamoDB', logo: '⚡' },
+        { name: 'PostgreSQL', logo: './postgrey.jpg' },
+        { name: 'MongoDB', logo: './mongodb.jpg' },
+        { name: 'MySQL', logo: './mysql.svg' },
+        { name: 'Redis', logo: './redis.jpg' },
+        { name: 'Elasticsearch', logo: './elasticsearch.png' },
+        { name: 'DynamoDB', logo: './dynamodb.png' },
       ],
     },
     {
       category: 'AI & Machine Learning',
       icon: Zap,
       intro:
-        'We use proven AI frameworks and language models to add predictions, recommendations, and assistants—always with production readiness in mind.',
+        'We use proven AI frameworks and language models to add predictions, recommendations, and assistants-always with production readiness in mind.',
       technologies: [
-        { name: 'TensorFlow', logo: '🧠' },
-        { name: 'PyTorch', logo: '🔥' },
-        { name: 'Scikit-learn', logo: '📊' },
-        { name: 'OpenAI API', logo: '🤖' },
-        { name: 'Hugging Face', logo: '🤗' },
-        { name: 'Pandas', logo: '🐼' },
+        { name: 'TensorFlow', logo: './tensorflow.jpg' },
+        { name: 'PyTorch', logo: './pytorch.jpg' },
+        { name: 'Scikit-learn', logo: './scikitlearn.jpg' },
+        { name: 'OpenAI API', logo: './openai.jpg' },
+        { name: 'Hugging Face', logo: './huggingface.png' },
+        { name: 'Pandas', logo: './pandas.jpg' },
       ],
     },
   ];
@@ -101,19 +100,19 @@ const Technologies: React.FC = () => {
     {
       title: 'Full-Stack Development',
       description:
-        'End-to-end products from UI to database—with design, APIs, and data models aligned for faster delivery.',
+        'End-to-end products from UI to database-with design, APIs, and data models aligned for faster delivery.',
       icon: Code,
     },
     {
       title: 'Cloud Architecture',
       description:
-        'Scalable systems on AWS, Azure, and Google Cloud—with cost, availability, and security planned upfront.',
+        'Scalable systems on AWS, Azure, and Google Cloud-with cost, availability, and security planned upfront.',
       icon: Cloud,
     },
     {
       title: 'DevOps & CI/CD',
       description:
-        'Automated build, test, and deploy pipelines for confident releases—with monitoring that spots issues early.',
+        'Automated build, test, and deploy pipelines for confident releases-with monitoring that spots issues early.',
       icon: Settings,
     },
     {
@@ -127,7 +126,7 @@ const Technologies: React.FC = () => {
   const reasons = [
     {
       title: 'Proven & Reliable',
-      text: 'We rely on battle-tested technologies with strong communities and long production track records—software you can depend on across industries.',
+      text: 'We rely on battle-tested technologies with strong communities and long production track records-software you can depend on across industries.',
     },
     {
       title: 'Scalable & Future-Proof',
@@ -135,7 +134,7 @@ const Technologies: React.FC = () => {
     },
     {
       title: 'Performance Optimized',
-      text: 'We prioritise quick load times, smooth interactions, and efficient resource use—so users enjoy a responsive experience on any device.',
+      text: 'We prioritise quick load times, smooth interactions, and efficient resource use-so users enjoy a responsive experience on any device.',
     },
   ];
 
@@ -175,7 +174,7 @@ const Technologies: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                A carefully chosen stack that balances proven reliability with modern capability—so
+                A carefully chosen stack that balances proven reliability with modern capability-so
                 every product performs today and adapts for tomorrow.
               </p>
             </HeroReveal>
@@ -194,8 +193,8 @@ const Technologies: React.FC = () => {
               Real Systems on <span className="text-[#76d3ff]">Web, iOS &amp; Android</span>
             </h2>
             <p className="text-slate-400 text-lg leading-relaxed mt-6">
-              Our technology choices are proven in real deliveries—a Healthcare System and a
-              Courier System, each as a web portal with iOS and Android apps. These projects use
+              Our technology choices are proven in real deliveries-a Healthcare System with iOS
+              and Android apps, and a Courier ERP System as a web portal and PWA. These projects use
               modern frameworks, secure APIs, and cloud-ready backends that keep data in sync and protected.
             </p>
           </Reveal>
@@ -243,8 +242,15 @@ const Technologies: React.FC = () => {
                         className="relative group"
                       >
                         <div className="h-full bg-white/5 rounded-lg p-4 hover:bg-[#2ab2f2]/10 border border-white/5 transition-colors duration-300 cursor-pointer">
-                          <div className="flex flex-col items-center text-center gap-2">
-                            <span className="text-3xl leading-none">{tech.logo}</span>
+                          <div className="flex flex-col items-center text-center gap-3">
+                            <div className="w-16 h-16 rounded-xl bg-[#0a1224] border border-white/10 flex items-center justify-center overflow-hidden">
+                              <img
+                                src={tech.logo}
+                                alt={`${tech.name} logo`}
+                                className="w-full h-full object-contain rounded-xl"
+                                loading="lazy"
+                              />
+                            </div>
                             <h3 className="font-semibold text-white group-hover:text-[#2ab2f2] transition-colors">
                               {tech.name}
                             </h3>
@@ -269,7 +275,7 @@ const Technologies: React.FC = () => {
             </h2>
             <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
               We specialise in technology solutions across modern software development and
-              deployment—turning ideas into secure, scalable, production-ready products.
+              deployment-turning ideas into secure, scalable, production-ready products.
             </p>
           </Reveal>
 
@@ -365,9 +371,6 @@ const Technologies: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* Case Studies teaser */}
-      <CaseStudiesSection showAllDetails={false} />
 
       <CtaBand
         title="Ready to Build with Modern Technology?"

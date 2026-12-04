@@ -10,7 +10,6 @@ import Services from './pages/Services';
 import Industries from './pages/Industries';
 import Technologies from './pages/Technologies';
 import CaseStudies from './pages/CaseStudies';
-import Careers from './pages/Careers';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
@@ -29,7 +28,6 @@ function App() {
             <Route path="/industries" element={<Industries />} />
             <Route path="/technologies" element={<Technologies />} />
             <Route path="/case-studies" element={<CaseStudies />} />
-            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsAndConditions />} />

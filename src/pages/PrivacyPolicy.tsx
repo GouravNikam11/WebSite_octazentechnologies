@@ -28,9 +28,9 @@ const PrivacyPolicy: React.FC = () => {
                 Octazen Technologies (&quot;Octazen,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;)
                 respects your privacy and is committed to protecting the personal information you share
                 with us. This Privacy Policy explains how we collect, use, store, and protect information
-                when you visit our website, contact us, or engage with our services—including AI &amp; ML
-                solutions, SaaS, software development, lead generation, business consultancy, and digital
-                marketing. By using our website or services, you agree to the practices described below.
+                when you visit our website, contact us, or engage with our services-including AI &amp; ML
+                Solutions, SaaS, Software Development, Business Consultancy, and Digital
+                Marketing. By using our website or services, you agree to the practices described below.
               </p>
             </section>
           </Reveal>
@@ -103,15 +103,15 @@ const PrivacyPolicy: React.FC = () => {
               <ul className="list-disc pl-5 space-y-2">
                 <li>
                   With trusted service providers who help us operate our website, communications,
-                  hosting, analytics, or business tools, under appropriate confidentiality obligations
+                  hosting, analytics or business tools, under appropriate confidentiality obligations.
                 </li>
                 <li>
-                  When required by law, regulation, legal process, or to protect the rights, safety,
-                  and security of Octazen, our clients, or the public
+                  When required by law, regulation, legal process or to protect the rights, safety
+                  and security of Octazen, our clients or the public.
                 </li>
                 <li>
-                  In connection with a business transfer, merger, or reorganization, where permitted
-                  by applicable law
+                  In connection with a business transfer, merger or reorganization, where permitted
+                  by applicable law.
                 </li>
               </ul>
             </section>
@@ -215,8 +215,8 @@ const PrivacyPolicy: React.FC = () => {
                 </li>
                 <li>
                   Phone:{' '}
-                  <a className="text-[#2ab2f2] hover:underline" href="tel:+918087325950">
-                    +91 808 732 5950
+                  <a className="text-[#2ab2f2] hover:underline" href="tel:+919890983532">
+                    +91 989 098 3532
                   </a>
                 </li>
                 <li>

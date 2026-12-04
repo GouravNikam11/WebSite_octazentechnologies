@@ -5,16 +5,33 @@ import {
   ArrowRight, Code, Cloud, Shield,
   Trophy, Handshake, Headset, Star, Search, Lightbulb, Rocket,
   TrendingUp, Heart, Building2, ShoppingCart, Car, GraduationCap,
-  Factory, Leaf, Brain, Layers, Server, Target, Briefcase, Megaphone
+  Factory, Leaf, Brain, Briefcase, Megaphone
 } from 'lucide-react';
 import Tagline from '../components/Tagline';
 import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem } from '../components/Reveal';
 
+const homeWorkflow = [
+  { step: '01', title: 'Discover', description: 'Understand goals, users, and challenges.', icon: Search },
+  { step: '02', title: 'Strategize', description: 'Define roadmap, architecture, and UX.', icon: Lightbulb },
+  { step: '03', title: 'Develop', description: 'Build secure, scalable product features.', icon: Code },
+  { step: '04', title: 'Launch', description: 'Deploy, test, and go live with confidence.', icon: Rocket },
+  { step: '05', title: 'Grow', description: 'Optimize, support, and scale continuously.', icon: TrendingUp },
+];
+
+const techStack = [
+  { name: 'AI / ML', logo: './aiml.png' },
+  { name: 'React', logo: './react.jpg' },
+  { name: '.NET', logo: './dotnet.jpg' },
+  { name: 'Node.js', logo: './nodejs.jpg' },
+  { name: 'Azure', logo: './azure.png' },
+  { name: 'AWS', logo: './aws.jpg' },
+];
+
 const Home: React.FC = () => {
   const subMessages = useMemo(() => [
-    'We specialize in AI & ML solutions, SaaS, software development, lead generation, business consultancy, and digital marketing.',
+    'We specialize in AI & ML, SaaS, Software Development, Business Consultancy and Digital Marketing.',
     'From strategy to delivery, we build scalable products and growth systems tailored to your business.'
   ], []);
   const [subIdx, setSubIdx] = useState(0);
@@ -71,12 +88,6 @@ const Home: React.FC = () => {
       link: '/services',
     },
     {
-      icon: Target,
-      title: 'Lead Generation',
-      description: 'High-converting funnels, landing experiences, and capture systems that turn visitors into qualified opportunities.',
-      link: '/services',
-    },
-    {
       icon: Briefcase,
       title: 'Business Consultancy',
       description: 'Practical guidance on digital strategy, process improvement, and technology decisions that support growth.',
@@ -91,10 +102,10 @@ const Home: React.FC = () => {
   ];
 
   const stats = [
-    { number: '25+', label: 'Projects Completed', icon: Trophy },
-    { number: '13+', label: 'Happy Clients', icon: Handshake },
+    { number: '02+', label: 'Projects Completed', icon: Trophy },
+    { number: '02+', label: 'Happy Clients', icon: Handshake },
     { number: '24/7', label: 'Support Available', icon: Headset },
-    { number: '99%', label: 'Client Satisfaction', icon: Star },
+    { number: '95%', label: 'Client Satisfaction', icon: Star },
   ];
 
   const industries = [
@@ -106,23 +117,6 @@ const Home: React.FC = () => {
     { icon: Factory, label: 'Manufacturing' },
     { icon: Leaf, label: 'Agriculture' },
     { icon: Shield, label: 'Government' },
-  ];
-
-  const process = [
-    { step: '01', title: 'Discover', description: 'Understand goals, users, and challenges.', icon: Search },
-    { step: '02', title: 'Strategize', description: 'Define roadmap, architecture, and UX.', icon: Lightbulb },
-    { step: '03', title: 'Develop', description: 'Build secure, scalable product features.', icon: Code },
-    { step: '04', title: 'Launch', description: 'Deploy, test, and go live with confidence.', icon: Rocket },
-    { step: '05', title: 'Grow', description: 'Optimize, support, and scale continuously.', icon: TrendingUp },
-  ];
-
-  const techStack = [
-    { name: 'AI / ML', icon: Brain },
-    { name: 'React', icon: Layers },
-    { name: '.NET', icon: Server },
-    { name: 'Node.js', icon: Code },
-    { name: 'Azure', icon: Cloud },
-    { name: 'AWS', icon: Cloud },
   ];
 
   return (
@@ -224,7 +218,7 @@ const Home: React.FC = () => {
                 <span className="text-[#76d3ff]">move faster</span>
               </h2>
               <p className="text-base md:text-lg text-slate-400 leading-8">
-                <span className="font-semibold text-[#2ab2f2]">Octazen Technologies</span> is a fast-growing and forward-thinking IT startup specializing in AI &amp; ML solutions, SaaS platforms, software development, lead generation, business consultancy, and digital marketing. Founded in 2024 by seasoned industry professionals, our mission is to <span className="font-semibold text-[#2ab2f2]">create innovative, scalable, and user-focused digital solutions</span> that help businesses thrive in the digital era.
+                <span className="font-semibold text-[#2ab2f2]">Octazen Technologies</span> is a fast-growing and forward-thinking IT startup specializing in AI &amp; ML, SaaS, Software Development, Business Consultancy and Digital Marketing. Founded in 2024 by seasoned industry professionals, our mission is to <span className="font-semibold text-[#2ab2f2]">create innovative, scalable, and user-focused digital solutions</span> that help businesses thrive in the digital era.
               </p>
               <p className="text-base md:text-lg text-slate-400 leading-8 mt-4">
                 We believe in designing solutions that bridge the gap between technology and human experience. Our core philosophy revolves around <span className="font-semibold text-[#2ab2f2]">understanding business challenges, identifying opportunities, and developing impactful digital products</span> that deliver measurable success.
@@ -296,9 +290,12 @@ const Home: React.FC = () => {
             </p>
           </motion.div>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" stagger={0.09}>
+          <Stagger className="flex flex-wrap justify-center gap-6" stagger={0.09}>
             {services.map((service) => (
-              <StaggerItem key={service.title}>
+              <StaggerItem
+                key={service.title}
+                className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+              >
                 <motion.div
                   whileHover={{ y: -10, scale: 1.01 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
@@ -336,15 +333,15 @@ const Home: React.FC = () => {
             </p>
           </Reveal>
 
-          <Stagger className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4" stagger={0.05}>
+          <Stagger className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto" stagger={0.05}>
             {industries.map((item) => (
               <StaggerItem key={item.label}>
                 <motion.div
                   whileHover={{ y: -6, scale: 1.04 }}
-                  className="glass-card p-4 text-center group h-full"
+                  className="glass-card px-4 py-7 md:py-8 text-center group h-full min-h-[7.5rem] md:min-h-[8.5rem] flex flex-col items-center justify-center"
                 >
-                  <div className="mx-auto mb-3 w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#2ab2f2]/15 transition-colors">
-                    <item.icon size={22} className="text-white group-hover:text-[#2ab2f2] transition-colors" />
+                  <div className="mx-auto mb-3 w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-[#2ab2f2]/15 transition-colors">
+                    <item.icon size={24} className="text-white group-hover:text-[#2ab2f2] transition-colors" />
                   </div>
                   <div className="text-xs text-slate-300 font-medium">{item.label}</div>
                 </motion.div>
@@ -372,7 +369,7 @@ const Home: React.FC = () => {
           </Reveal>
 
           <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 relative" stagger={0.1}>
-            {process.map((item) => (
+            {homeWorkflow.map((item) => (
               <StaggerItem key={item.title} className="relative text-center">
                 <motion.div whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
                   <div className="mx-auto mb-4 w-16 h-16 rounded-full bg-gradient-to-br from-[#2ab2f2] to-[#1f4e79] flex items-center justify-center shadow-[0_0_28px_rgba(42,178,242,0.35)] glow-pulse">
@@ -404,10 +401,14 @@ const Home: React.FC = () => {
               <StaggerItem key={tech.name}>
                 <motion.div
                   whileHover={{ y: -8, scale: 1.04 }}
-                  className="glass-card p-5 text-center group h-full"
+                  className="rounded-2xl bg-[#0a1224] border border-white/10 p-5 text-center group h-full transition-colors hover:border-[#2ab2f2]/35"
                 >
-                  <div className="mx-auto mb-3 w-12 h-12 rounded-xl icon-chip flex items-center justify-center icon-float">
-                    <tech.icon size={24} className="text-[#2ab2f2]" />
+                  <div className="mx-auto mb-3 w-16 h-16 rounded-xl bg-[#0a1224] flex items-center justify-center icon-float overflow-hidden">
+                    <img
+                      src={tech.logo}
+                      alt={`${tech.name} logo`}
+                      className="w-full h-full object-contain rounded-xl"
+                    />
                   </div>
                   <div className="text-sm font-semibold text-white group-hover:text-[#2ab2f2] transition-colors">
                     {tech.name}
@@ -428,7 +429,7 @@ const Home: React.FC = () => {
       <CaseStudiesSection
         showAllDetails={false}
         heading="Projects & Case Studies"
-        subheading="We successfully delivered a Healthcare System and a Courier System as web portals with mobile applications for both iOS and Android—built for real operations, real users, and measurable outcomes."
+        subheading="We successfully delivered a Healthcare System (web portal with iOS and Android apps) and a Courier ERP System (web portal and PWA)-built for real operations, real users, and measurable outcomes."
       />
 
       <CtaBand

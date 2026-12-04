@@ -15,14 +15,12 @@ const Footer: React.FC = () => {
       { name: 'Industries', path: '/industries' },
       { name: 'Technologies', path: '/technologies' },
       { name: 'Case Studies', path: '/case-studies' },
-      { name: 'Careers', path: '/careers' },
       { name: 'Contact', path: '/contact' },
     ],
     services: [
       { name: 'AI & ML Solutions', path: '/services' },
       { name: 'SaaS', path: '/services' },
       { name: 'Software Development', path: '/services' },
-      { name: 'Lead Generation', path: '/services' },
       { name: 'Business Consultancy', path: '/services' },
       { name: 'Digital Marketing', path: '/services' },
     ],
@@ -82,8 +80,8 @@ const Footer: React.FC = () => {
 
   const socialLinks = [
     { icon: Linkedin, href: 'https://www.linkedin.com/in/octazen-technologies-607741387/', label: 'LinkedIn', isComponent: false },
-    { icon: WhatsAppIcon, href: 'https://wa.me/918087325950', label: 'WhatsApp', isComponent: true },
-    { icon: Phone, href: 'tel:+918087325950', label: 'Call', isComponent: false },
+    { icon: WhatsAppIcon, href: 'https://wa.me/919890983532', label: 'WhatsApp', isComponent: true },
+    { icon: Phone, href: 'tel:+919890983532', label: 'Call', isComponent: false },
   ];
 
   return (
@@ -101,7 +99,7 @@ const Footer: React.FC = () => {
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed max-w-md md:max-w-none">
                 Empowering businesses with AI &amp; ML, SaaS, Software Development,
-                Lead Generation, Consultancy &amp; Digital Marketing. We transform ideas into digital reality.
+                Business Consultancy &amp; Digital Marketing. We transform ideas into digital reality.
               </p>
               <div className="space-y-3 inline-flex flex-col items-center md:items-start">
                 <div className="flex items-center space-x-3 text-gray-300">
@@ -116,10 +114,10 @@ const Footer: React.FC = () => {
                 <div className="flex items-center space-x-3 text-gray-300">
                   <Phone size={18} className="shrink-0" />
                   <a 
-                    href="tel:+918087325950"
+                    href="tel:+919890983532"
                     className="hover:text-[#2ab2f2] transition-colors duration-200"
                   >
-                    +91 808 732 5950
+                    +91 989 098 3532
                   </a>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-300">

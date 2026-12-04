@@ -52,10 +52,10 @@ const Contact: React.FC = () => {
     {
       icon: Phone,
       title: 'Phone',
-      value: '+91 808 732 5950',
+      value: '+91 989 098 3532',
       description:
         'Prefer to talk it through? Give us a call to discuss your idea, ask a quick question, or arrange a time for a deeper conversation with our team.',
-      link: 'tel:+918087325950',
+      link: 'tel:+919890983532',
     },
     {
       icon: MapPin,
@@ -73,21 +73,21 @@ const Contact: React.FC = () => {
       step: '01',
       title: 'We Review Your Message',
       description:
-        'We read your message carefully and route it to the right person—so you get a knowledgeable response, not a generic reply.',
+        'We read your message carefully and route it to the right person-so you get a knowledgeable response, not a generic reply.',
     },
     {
       icon: Search,
       step: '02',
       title: 'We Reach Out',
       description:
-        'We follow up to understand your goals, users, timeline, and constraints—a clear, jargon-free conversation that asks the right questions early.',
+        'We follow up to understand your goals, users, timeline, and constraints-a clear, jargon-free conversation that asks the right questions early.',
     },
     {
       icon: FileText,
       step: '03',
       title: 'We Propose a Plan',
       description:
-        'We share a clear approach covering scope, technology, milestones, and timelines—so you can decide with confidence.',
+        'We share a clear approach covering scope, technology, milestones, and timelines-so you can decide with confidence.',
     },
   ];
 
@@ -95,12 +95,12 @@ const Contact: React.FC = () => {
     {
       question: 'What services do you offer?',
       answer:
-        'We offer AI & ML, SaaS, software development, lead generation, business consultancy, and digital marketing—alone or combined to fit your goals.',
+        'We offer AI & ML, SaaS, Software Development, Business Consultancy, and Digital Marketing-alone or combined to fit your goals.',
     },
     {
       question: 'How quickly can you start a project?',
       answer:
-        'We start within 1–2 weeks of signing. Before kickoff we confirm scope, gather requirements, and set up the team—tell us if you have an urgent deadline.',
+        'We start within 1–2 weeks of signing. Before kickoff we confirm scope, gather requirements, and set up the team-tell us if you have an urgent deadline.',
     },
     {
       question: 'What is your typical project timeline?',
@@ -110,12 +110,12 @@ const Contact: React.FC = () => {
     {
       question: 'Do you provide ongoing support?',
       answer:
-        'Yes—support packages cover bug fixes, monitoring, security updates, and new features. We’ll help you choose a level that fits your product.',
+        'Yes-support packages cover bug fixes, monitoring, security updates, and new features. We’ll help you choose a level that fits your product.',
     },
     {
       question: 'What industries do you specialize in?',
       answer:
-        'We work across healthcare, finance, e-commerce, and education—adapting to your domain, users, and compliance needs. Not listed? Get in touch.',
+        'We work across healthcare, finance, e-commerce, and education-adapting to your domain, users, and compliance needs. Not listed? Get in touch.',
     },
     {
       question: 'How do we get started with Octazen?',
@@ -151,7 +151,7 @@ const Contact: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Ready to start a project? Share your idea or challenge—we’ll listen carefully and
+                Ready to start a project? Share your idea or challenge-we’ll listen carefully and
                 offer honest, practical advice.
               </p>
             </HeroReveal>
@@ -170,7 +170,7 @@ const Contact: React.FC = () => {
               </p>
               <h2 className="text-3xl font-bold text-white mb-4">Send Us a Message</h2>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Tell us a little about your goals, timeline, or existing systems—every message
+                Tell us a little about your goals, timeline, or existing systems-every message
                 gets a personal reply, with no obligation.
               </p>
 
@@ -275,7 +275,7 @@ const Contact: React.FC = () => {
               </p>
               <h2 className="text-3xl font-bold text-white mb-4">Contact Information</h2>
               <p className="text-slate-400 leading-relaxed mb-8">
-                Prefer a direct channel? Reach us below—we respond promptly and are glad to jump
+                Prefer a direct channel? Reach us below-we respond promptly and are glad to jump
                 on a call to talk through your needs.
               </p>
 

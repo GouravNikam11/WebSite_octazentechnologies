@@ -35,13 +35,13 @@ const Careers: React.FC = () => {
       icon: Heart,
       title: 'Health & Wellness',
       description:
-        'Health insurance and wellness programs that support you and your family—so you can bring your best energy to work.',
+        'Health insurance and wellness programs that support you and your family-so you can bring your best energy to work.',
     },
     {
       icon: Award,
       title: 'Professional Growth',
       description:
-        'Continuous learning and clear career paths—take on new tech, lead features, and grow as your skills expand.',
+        'Continuous learning and clear career paths-take on new tech, lead features, and grow as your skills expand.',
     },
     {
       icon: Users,
@@ -53,7 +53,7 @@ const Careers: React.FC = () => {
       icon: Zap,
       title: 'Flexible Work',
       description:
-        'Remote options and flexible schedules—we trust you to manage your time, communicate clearly, and deliver.',
+        'Remote options and flexible schedules-we trust you to manage your time, communicate clearly, and deliver.',
     },
   ];
 
@@ -71,7 +71,7 @@ const Careers: React.FC = () => {
     {
       icon: Scale,
       title: 'Work-Life Balance',
-      description: 'Sustainable pace and respect for personal time—focused work without burnout.',
+      description: 'Sustainable pace and respect for personal time-focused work without burnout.',
     },
   ];
 
@@ -93,9 +93,9 @@ const Careers: React.FC = () => {
       location: 'Hybrid · Pune / Kolhapur',
       department: 'Engineering',
       description:
-        'Build Android/iOS apps with React Native or Flutter. Collaborate with design and backend to ship performant, user-centric experiences. Bonus: CI/CD, store releases, and REST/GraphQL.',
+        'Build Android/iOS apps with React Native or Flutter-collaborate with design and backend to ship performant, user-centric experiences.',
       about:
-        'Own features from planning through release—work with product and design, contribute to architecture, and see your work on real devices.',
+        'Own features from planning through release-work with product and design, contribute to architecture, and see your work on real devices.',
       responsibilities: [
         'Develop new features and optimize existing mobile apps',
         'Integrate APIs, analytics, and push notifications',
@@ -113,7 +113,7 @@ const Careers: React.FC = () => {
       location: 'On-site/Remote · India',
       department: 'Customer Success',
       description:
-        'First-line support for web and mobile products—troubleshoot issues, document bugs, and coordinate with engineering for timely resolutions.',
+        'First-line support for web and mobile products-troubleshoot issues, document bugs, and coordinate with engineering for timely resolutions.',
       about:
         'Be the reliable voice clients turn to. Ideal if you enjoy solving problems, explaining tech clearly, and growing toward QA or engineering.',
       responsibilities: [
@@ -156,8 +156,8 @@ const Careers: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Join a team passionate about technology—build AI &amp; ML, SaaS, and software
-                solutions with real ownership in a supportive, growth-focused environment.
+                Join a team passionate about technology-build AI &amp; ML, SaaS, and Software
+                Solutions with real ownership in a supportive, growth-focused environment.
               </p>
             </HeroReveal>
           </div>
@@ -174,7 +174,7 @@ const Careers: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 section-fade-line">Current Openings</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
               We're hiring people who love building great products and supporting customers.
-              If a role fits, apply by email—tell us about yourself and we'll get back to you.
+              If a role fits, apply by email-tell us about yourself and we'll get back to you.
             </p>
           </Reveal>
 
@@ -262,7 +262,7 @@ const Careers: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Why Work With Us?</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
               A supportive place to grow your skills, work on exciting projects, and make a
-              real impact—where your ideas help shape what we build.
+              real impact-where your ideas help shape what we build.
             </p>
           </Reveal>
 
@@ -298,7 +298,7 @@ const Careers: React.FC = () => {
                 How We Work Together
               </h2>
               <p className="text-lg text-slate-400 leading-relaxed mb-8">
-                How we decide, support each other, and treat clients—so curious people do their best work.
+                How we decide, support each other, and treat clients-so curious people do their best work.
               </p>
               <Stagger className="space-y-5" delay={0.1}>
                 {culture.map((item) => (
@@ -330,7 +330,7 @@ const Careers: React.FC = () => {
               >
                 <h3 className="text-2xl font-bold mb-3">What We Offer</h3>
                 <p className="text-white/90 leading-relaxed mb-6">
-                  Feel valued, supported, and excited to grow—here's what to expect when you join.
+                  Feel valued, supported, and excited to grow-here's what to expect when you join.
                 </p>
                 <Stagger className="space-y-4 flex-1" delay={0.3} stagger={0.07}>
                   {offers.map((offer) => (

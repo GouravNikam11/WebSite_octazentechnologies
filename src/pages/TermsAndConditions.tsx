@@ -29,8 +29,8 @@ const TermsAndConditions: React.FC = () => {
                 govern your access to and use of our website and related online materials. By browsing
                 or using this website, you agree to be bound by these Terms. If you do not agree,
                 please discontinue use of the site. Specific client engagements for AI &amp; ML
-                solutions, SaaS, software development, lead generation, business consultancy, or
-                digital marketing may be covered by separate written agreements that take precedence
+                Solutions, SaaS, Software Development, Business Consultancy or
+                Digital Marketing may be covered by separate written agreements that take precedence
                 for those services.
               </p>
             </section>
@@ -41,8 +41,8 @@ const TermsAndConditions: React.FC = () => {
               <h2 className="text-xl md:text-2xl font-bold text-white mb-3">1. About Octazen</h2>
               <p>
                 Octazen Technologies provides technology and digital business services, including
-                software and product development, SaaS platforms, AI &amp; ML solutions, lead
-                generation, business consultancy, and digital marketing. Content on this website is
+                Software Development, SaaS platforms, AI &amp; ML Solutions, Business Consultancy
+                and Digital Marketing. Content on this website is
                 provided for general informational purposes and does not create a binding client
                 relationship unless confirmed in a formal proposal, statement of work, or contract.
               </p>
@@ -156,7 +156,7 @@ const TermsAndConditions: React.FC = () => {
                 To the fullest extent permitted by law, Octazen Technologies and its directors,
                 employees, and partners shall not be liable for any indirect, incidental, special,
                 consequential, or punitive damages, or any loss of profits, data, goodwill, or
-                business opportunities arising from or related to your use of—or inability to use—this
+                business opportunities arising from or related to your use of-or inability to use-this
                 website or its content. Our total liability for any claim arising from website use
                 shall not exceed the amount you paid us, if any, for accessing the website content, or
                 a nominal amount where no payment was made.
@@ -218,8 +218,8 @@ const TermsAndConditions: React.FC = () => {
                 </li>
                 <li>
                   Phone:{' '}
-                  <a className="text-[#2ab2f2] hover:underline" href="tel:+918087325950">
-                    +91 808 732 5950
+                  <a className="text-[#2ab2f2] hover:underline" href="tel:+919890983532">
+                    +91 989 098 3532
                   </a>
                 </li>
                 <li>

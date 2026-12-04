@@ -2,13 +2,34 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Building2, ShoppingCart, Car, Heart,
-  DollarSign, Plane, Factory, Leaf, Shield,
+  Plane, Factory, Leaf, Shield,
   Users, TrendingUp, Trophy, Handshake, Headset, Star, CheckCircle
 } from 'lucide-react';
 import Tagline from '../components/Tagline';
-import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
+
+const RupeeIcon: React.FC<{ size?: number; className?: string }> = ({
+  size = 24,
+  className,
+}) => (
+  <span
+    className={className}
+    style={{
+      fontSize: size,
+      lineHeight: 1,
+      fontWeight: 700,
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: size,
+      height: size,
+    }}
+    aria-hidden
+  >
+    ₹
+  </span>
+);
 
 const Industries: React.FC = () => {
   const industries = [
@@ -16,7 +37,7 @@ const Industries: React.FC = () => {
       icon: Heart,
       title: 'Healthcare',
       description:
-        'We build secure, patient-centred technology for clinics and hospitals—telemedicine, portals, EMR integrations, and analytics. Our Healthcare System with iOS and Android apps connects patients, doctors, and administrators in one platform.',
+        'We build secure, patient-centred technology for clinics and hospitals-telemedicine, portals, EMR integrations, and analytics. Our Healthcare System with iOS and Android apps connects patients, doctors, and administrators in one platform.',
       solutions: [
         'Telemedicine & Appointment Systems',
         'Patient Portals & EMR/EHR Integrations',
@@ -51,7 +72,7 @@ const Industries: React.FC = () => {
       image: `${process.env.PUBLIC_URL}/automotive.webp`,
     },
     {
-      icon: DollarSign,
+      icon: RupeeIcon,
       title: 'Finance',
       description:
         'We develop secure, compliant fintech for banks, insurers, and investment firms where trust and accuracy matter. Platforms span banking apps to portfolio management, with analytics and encryption to manage risk.',
@@ -93,8 +114,8 @@ const Industries: React.FC = () => {
   ];
 
   const stats = [
-    { number: '5+', label: 'Industries Served', icon: Trophy },
-    { number: '25+', label: 'Projects Delivered', icon: Handshake },
+    { number: '02+', label: 'Industries Served', icon: Trophy },
+    { number: '02+', label: 'Projects Delivered', icon: Handshake },
     { number: '95%', label: 'Client Satisfaction', icon: Star },
     { number: '24/7', label: 'Support Available', icon: Headset },
   ];
@@ -110,7 +131,7 @@ const Industries: React.FC = () => {
       icon: TrendingUp,
       title: 'Proven Results',
       description:
-        'We have delivered healthcare, logistics, and business platforms across web, iOS, and Android. Every project is measured against clear outcomes—faster operations, better adoption, and lasting client value.',
+        'We have delivered healthcare, logistics, and business platforms across web, iOS, and Android. Every project is measured against clear outcomes-faster operations, better adoption, and lasting client value.',
     },
     {
       icon: Shield,
@@ -147,7 +168,7 @@ const Industries: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Tailored technology solutions across healthcare, logistics, finance, and more—built
+                Tailored Technology Solutions across Healthcare, Logistics, Finance and more-built
                 as web portals and mobile apps that perform in the real world.
               </p>
             </HeroReveal>
@@ -274,7 +295,7 @@ const Industries: React.FC = () => {
             <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
               Deep industry knowledge and technical expertise ensure solutions that understand
               your business challenges. For courier and logistics needs, we build tracking,
-              dispatch, and delivery tools across web, iOS, and Android.
+              dispatch and delivery tools across web, iOS and Android.
             </p>
           </Reveal>
 
@@ -297,9 +318,6 @@ const Industries: React.FC = () => {
           </Stagger>
         </div>
       </section>
-
-      {/* Case Studies teaser */}
-      <CaseStudiesSection showAllDetails={false} />
 
       <CtaBand
         title="Ready to Transform Your Industry?"

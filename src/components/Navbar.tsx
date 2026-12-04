@@ -16,7 +16,6 @@ const Navbar: React.FC = () => {
     { name: 'Industries', path: '/industries' },
     { name: 'Technologies', path: '/technologies' },
     { name: 'Case Studies', path: '/case-studies' },
-    { name: 'Careers', path: '/careers' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -85,7 +84,7 @@ const Navbar: React.FC = () => {
 
       </div>
 
-        {/* Mobile Navigation — full-bleed (outside container padding) */}
+        {/* Mobile Navigation - full-bleed (outside container padding) */}
         <AnimatePresence>
           {isOpen && (
             <motion.div

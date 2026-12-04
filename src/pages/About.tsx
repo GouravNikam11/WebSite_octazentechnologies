@@ -6,7 +6,6 @@ import {
   ShieldCheck, Rocket, Layers, MessageSquare,
 } from 'lucide-react';
 import Tagline from '../components/Tagline';
-import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 
 const About: React.FC = () => {
@@ -33,7 +32,7 @@ const About: React.FC = () => {
       icon: Zap,
       title: 'Innovation',
       description:
-        'We explore new technologies and apply them where they add real value—solving business problems in smarter ways.',
+        'We explore new technologies and apply them where they add real value-solving business problems in smarter ways.',
     },
   ];
 
@@ -73,13 +72,13 @@ const About: React.FC = () => {
     },
     {
       icon: MessageSquare,
-      title: 'Agile methodology with a client-first approach',
+      title: 'Agile, Waterfall & Hybrid methodology',
       description:
-        'Short iterations, regular demos, and transparent communication keep you informed and in control, and let us adapt quickly as priorities change.',
+        'Whether Agile, Waterfall, or Hybrid suits your project, short iterations, regular demos, and transparent communication keep you informed and in control.',
     },
     {
       icon: Rocket,
-      title: 'Timely MVP delivery and scalability for future growth',
+      title: 'Timely MVP delivery and scalability for growth',
       description:
         'We help you reach the market quickly with a focused MVP, built on an architecture that can scale smoothly as your users and ambitions grow.',
     },
@@ -121,7 +120,7 @@ const About: React.FC = () => {
             <HeroReveal delay={0.2}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
                 We are passionate technologists transforming businesses through innovative digital
-                solutions—blending engineering depth with real business understanding.
+                solutions-blending engineering depth with real business understanding.
               </p>
             </HeroReveal>
           </div>
@@ -162,7 +161,7 @@ const About: React.FC = () => {
               </div>
               <p className="text-lg text-slate-400 leading-relaxed">
                 To empower businesses with technology that drives growth, efficiency, and
-                innovation—listening first, then delivering practical, user-focused solutions
+                innovation-listening first, then delivering practical, user-focused solutions
                 with measurable results.
               </p>
             </motion.div>
@@ -183,7 +182,7 @@ const About: React.FC = () => {
                 <h2 className="text-3xl font-bold text-white">Our Vision</h2>
               </div>
               <p className="text-lg text-slate-400 leading-relaxed">
-                To be the leading technology partner for businesses worldwide—known for
+                To be the leading technology partner for businesses worldwide-known for
                 innovative solutions, exceptional service, and a lasting commitment to
                 client success.
               </p>
@@ -202,7 +201,7 @@ const About: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Our Core Values</h2>
             <p className="text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
               These principles guide how we plan, build, and work with clients, partners, and
-              each other—especially when it matters most.
+              each other-especially when it matters most.
             </p>
           </Reveal>
 
@@ -293,7 +292,7 @@ const About: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 section-fade-line">Why Choose Us</h2>
             <p className="text-lg text-slate-400 leading-relaxed mt-6">
               Octazen is a partner-driven technology company combining technical precision,
-              creative vision, and operational excellence—bringing careful planning and hands-on
+              creative vision, and operational excellence-bringing careful planning and hands-on
               commitment to every engagement.
             </p>
             <h3 className="mt-8 font-semibold text-white text-xl">
@@ -326,14 +325,9 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Case Studies */}
-      <div id="case-studies">
-        <CaseStudiesSection showAllDetails={true} />
-      </div>
-
       <CtaBand
         title="Ready to Build Something Great Together?"
-        description="Share your idea or challenge with us—we'll listen carefully and help you move forward with the right technology."
+        description="Share your idea or challenge with us-we'll listen carefully and help you move forward with the right technology."
         buttonText="Contact Us Today"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

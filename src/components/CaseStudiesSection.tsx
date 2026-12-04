@@ -14,7 +14,7 @@ interface CaseStudiesSectionProps {
 const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
   showAllDetails = false,
   heading = 'Projects & Case Studies',
-  subheading = 'Real products we designed and delivered—covering web portals and mobile applications for iOS and Android.',
+  subheading = 'Real products we designed and delivered-covering web portals and mobile applications for iOS and Android.',
 }) => {
   return (
     <section className="section-padding gradient-bg">
@@ -95,7 +95,7 @@ const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 )}
 
                 <Stagger className="space-y-2.5 mb-6" stagger={0.06}>
-                  {study.highlights.slice(0, showAllDetails ? study.highlights.length : 4).map((item) => (
+                  {study.highlights.map((item) => (
                     <StaggerItem key={item} className="flex items-start gap-2.5 text-slate-400 text-sm md:text-base">
                       <CheckCircle size={18} className="text-[#2ab2f2] mt-0.5 shrink-0" />
                       <span>{item}</span>

@@ -1,12 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Code, Cloud, Brain, Target, Briefcase, Megaphone,
+  Code, Cloud, Brain, Briefcase, Megaphone,
   Settings, Palette, Search,
   CheckCircle
 } from 'lucide-react';
 import Tagline from '../components/Tagline';
-import CaseStudiesSection from '../components/CaseStudiesSection';
 import CtaBand from '../components/CtaBand';
 import { Reveal, Stagger, StaggerItem, HeroReveal } from '../components/Reveal';
 
@@ -31,7 +30,7 @@ const Services: React.FC = () => {
       icon: Cloud,
       title: 'SaaS',
       description:
-        'Scalable SaaS products for web and mobile apps—built to launch faster and grow with confidence.',
+        'Scalable SaaS products for web and mobile apps-built to launch faster and grow with confidence.',
       features: [
         'Multi-tenant SaaS Architecture',
         'Web Dashboards & Customer Portals',
@@ -58,21 +57,6 @@ const Services: React.FC = () => {
       delay: 0.2,
     },
     {
-      icon: Target,
-      title: 'Lead Generation',
-      description:
-        'Attract, capture, and convert prospects with high-converting experiences and clear tracking.',
-      features: [
-        'High-converting Landing Pages',
-        'Lead Capture Forms & CTAs',
-        'CRM & Funnel Integration',
-        'Campaign Tracking & Attribution',
-        'A/B Testing & Conversion Optimization',
-        'Performance Reporting Dashboards',
-      ],
-      delay: 0.3,
-    },
-    {
       icon: Briefcase,
       title: 'Business Consultancy',
       description:
@@ -85,7 +69,7 @@ const Services: React.FC = () => {
         'MVP Planning & Prioritization',
         'KPI Definition & Success Metrics',
       ],
-      delay: 0.4,
+      delay: 0.3,
     },
     {
       icon: Megaphone,
@@ -100,7 +84,7 @@ const Services: React.FC = () => {
         'Email Marketing Journeys',
         'Analytics & Performance Insights',
       ],
-      delay: 0.5,
+      delay: 0.4,
     },
   ];
 
@@ -109,7 +93,7 @@ const Services: React.FC = () => {
       step: '01',
       title: 'Discovery & Planning',
       description:
-        'Workshops and interviews to understand your goals, users, and success metrics—delivering a clear scope, roadmap, and timeline.',
+        'Workshops and interviews to understand your goals, users, and success metrics-delivering a clear scope, roadmap, and timeline.',
       icon: Search,
     },
     {
@@ -162,8 +146,8 @@ const Services: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.24}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                End-to-end services spanning AI &amp; ML, SaaS, Software Development, Lead
-                Generation, Consultancy &amp; Digital Marketing—strategy and execution in one place.
+                End-to-end services spanning AI &amp; ML, SaaS, Software Development,
+                Business Consultancy, Digital Marketing-strategy and execution in one place.
               </p>
             </HeroReveal>
           </div>
@@ -181,9 +165,9 @@ const Services: React.FC = () => {
               A Delivery Approach Built on <span className="text-[#76d3ff]">Clarity &amp; Trust</span>
             </h2>
             <p className="text-slate-400 text-lg leading-relaxed text-center max-w-3xl mx-auto">
-              We treat every project as a partnership—learning your goals, delivering in clear
+              We treat every project as a partnership-learning your goals, delivering in clear
               iterations, and building with quality, security, and scalability from day one. From
-              product engineering to Lead Generation, Consultancy &amp; Digital Marketing, we keep
+              product engineering to Business Consultancy &amp; Digital Marketing, we keep
               technology and growth aligned with honest timelines and dedicated support.
             </p>
           </Reveal>
@@ -203,9 +187,12 @@ const Services: React.FC = () => {
             </p>
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 lg:grid-cols-2 gap-12" stagger={0.1}>
+          <Stagger className="flex flex-wrap justify-center gap-12" stagger={0.1}>
             {services.map((service) => (
-              <StaggerItem key={service.title}>
+              <StaggerItem
+                key={service.title}
+                className="w-full lg:w-[calc(50%-1.5rem)]"
+              >
                 <motion.div
                   whileHover={{ y: -10 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 18 }}
@@ -256,45 +243,44 @@ const Services: React.FC = () => {
               Our Development <span className="text-[#76d3ff]">Process</span>
             </h2>
             <p className="text-base text-slate-400 max-w-3xl mx-auto leading-relaxed mt-6">
-              A transparent methodology with clear deliverables in each phase—so you stay informed
+              A transparent methodology with clear deliverables in each phase-so you stay informed
               from kickoff to launch.
             </p>
           </Reveal>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" stagger={0.1}>
-            {process.map((step, index) => (
-              <StaggerItem key={step.step}>
-                <motion.div whileHover={{ y: -8 }} className="glass-card p-6 text-center h-full">
-                  <div className="relative">
-                    <div className="w-20 h-20 icon-chip rounded-full flex items-center justify-center mx-auto mb-6 glow-pulse">
+          <div className="relative">
+            {/* Single connector behind icons - avoids card borders cutting the line */}
+            <div
+              className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0.5 bg-[#2ab2f2]/30 z-0 pointer-events-none"
+              aria-hidden
+            />
+            <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10" stagger={0.1}>
+              {process.map((step) => (
+                <StaggerItem key={step.step}>
+                  <motion.div whileHover={{ y: -8 }} className="glass-card p-6 text-center h-full overflow-hidden !bg-[#0a1224]">
+                    <div className="w-20 h-20 icon-chip rounded-full flex items-center justify-center mx-auto mb-6 glow-pulse relative z-[1]">
                       <step.icon size={32} className="text-[#2ab2f2]" />
                     </div>
-                    {index < process.length - 1 && (
-                      <div className="hidden lg:block absolute top-10 left-full w-full h-0.5 bg-[#2ab2f2]/30 transform translate-x-4"></div>
-                    )}
-                  </div>
-                  <div className="text-sm font-semibold text-[#2ab2f2] mb-2">
-                    {step.step}
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-4">
-                    {step.title}
-                  </h3>
-                  <p className="text-slate-400 leading-relaxed">
-                    {step.description}
-                  </p>
-                </motion.div>
-              </StaggerItem>
-            ))}
-          </Stagger>
+                    <div className="text-sm font-semibold text-[#2ab2f2] mb-2">
+                      {step.step}
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-4">
+                      {step.title}
+                    </h3>
+                    <p className="text-slate-400 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </motion.div>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
         </div>
       </section>
 
-      {/* Case Studies teaser */}
-      <CaseStudiesSection showAllDetails={false} />
-
       <CtaBand
         title="Ready to Get Started?"
-        description="Tell us whether you need AI & ML, SaaS, software development, lead generation, consultancy, or digital marketing—and we will help shape the right plan."
+        description="Tell us whether you need AI & ML, SaaS, Software Development, Business Consultancy, or Digital Marketing-and we will help shape the right plan."
         buttonText="Start Your Project"
         buttonTo="/contact"
         emailNote="contact@octazentechnologies.com"

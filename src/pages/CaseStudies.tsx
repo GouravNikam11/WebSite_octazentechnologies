@@ -34,8 +34,8 @@ const CaseStudies: React.FC = () => {
             </HeroReveal>
             <HeroReveal delay={0.2}>
               <p className="text-lg md:text-xl text-slate-200 leading-relaxed">
-                Real products we delivered—including Healthcare and Courier systems—as web portals
-                with iOS and Android apps for dependable, user-focused operations.
+                Real products we delivered-including a Healthcare System with iOS and Android apps
+                and a Courier ERP System as a web portal and PWA.
               </p>
             </HeroReveal>
           </div>
@@ -53,8 +53,8 @@ const CaseStudies: React.FC = () => {
               From Challenge to <span className="text-[#76d3ff]">Live Product</span>
             </h2>
             <p className="text-lg text-slate-400 leading-relaxed mt-6">
-              End-to-end work across discovery, design, engineering, and launch—focused on
-              clearer workflows, stronger visibility, and products that perform for real users.
+              End-to-end work across discovery, design, engineering and launch-focused on
+              clearer workflows, stronger visibility and products that perform for real users.
             </p>
           </Reveal>
         </div>
@@ -63,7 +63,7 @@ const CaseStudies: React.FC = () => {
       <CaseStudiesSection
         showAllDetails={true}
         heading="Featured Projects"
-        subheading="Detailed looks at the Healthcare System and Courier System we successfully delivered as web portals with iOS and Android applications."
+        subheading="Detailed looks at the Healthcare System (web portal with iOS and Android apps) and the Courier ERP System (web portal and PWA)."
       />
 
       <CtaBand
